@@ -1,0 +1,31 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/gpui-fluent-widgets",
+    "examples/demo",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/Dadangdut33/gpui-fluent-widgets"
+documentation = "https://github.com/Dadangdut33/gpui-fluent-widgets#documentation"
+description = "Cross-platform Windows 11 Fluent Design component library for GPUI 0.3, inspired by PyQt-Fluent-Widgets / QFluentWidgets."
+keywords = ["gpui", "fluent", "ui", "widgets", "desktop"]
+categories = ["gui"]
+
+[workspace.dependencies]
+gpui = "0.3.0"
+gpui_platform = "0.3.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+parking_lot = "0.12"
+open = "5.3"
+lucide-static-svg = "1.96.0"
+gpui-fluent-widgets = { path = "crates/gpui-fluent-widgets" }
+
+[profile.dev.package.gpui_renderer_d3d11]
+debug-assertions = false
