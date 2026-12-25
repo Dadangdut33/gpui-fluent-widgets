@@ -68,76 +68,84 @@ pub fn fluent_loader(
         }
         LoaderVariant::Dots => {
             let dot_sz = (sz * 0.24).clamp(5.0, 14.0);
-            div().h(px(sz)).flex().items_center().justify_center().child(
-                div()
-                    .flex()
-                    .items_center()
-                    .gap(px((dot_sz * 0.7).max(4.0)))
-                    .with_animation(
-                        id,
-                        Animation::new(Duration::from_millis(1050)).repeat(),
-                        move |d, phase| {
-                            let mut row = d;
-                            for i in 0..3 {
-                                let wave = ((phase * std::f32::consts::TAU - i as f32 * 0.95).sin()
-                                    + 1.0)
-                                    * 0.5;
-                                let s = dot_sz * (0.72 + 0.42 * wave);
-                                let alpha = 0.35 + 0.65 * wave;
-                                row = row.child(
-                                    div()
-                                        .w(px(s))
-                                        .h(px(s))
-                                        .rounded(px(999.0))
-                                        .bg(rgba_with_alpha(accent, alpha)),
-                                );
-                            }
-                            row
-                        },
-                    ),
-            )
+            div()
+                .h(px(sz))
+                .flex()
+                .items_center()
+                .justify_center()
+                .child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .gap(px((dot_sz * 0.7).max(4.0)))
+                        .with_animation(
+                            id,
+                            Animation::new(Duration::from_millis(1050)).repeat(),
+                            move |d, phase| {
+                                let mut row = d;
+                                for i in 0..3 {
+                                    let wave = ((phase * std::f32::consts::TAU - i as f32 * 0.95)
+                                        .sin()
+                                        + 1.0)
+                                        * 0.5;
+                                    let s = dot_sz * (0.72 + 0.42 * wave);
+                                    let alpha = 0.35 + 0.65 * wave;
+                                    row = row.child(
+                                        div()
+                                            .w(px(s))
+                                            .h(px(s))
+                                            .rounded(px(999.0))
+                                            .bg(rgba_with_alpha(accent, alpha)),
+                                    );
+                                }
+                                row
+                            },
+                        ),
+                )
         }
         LoaderVariant::Bars => {
             let bar_w = (sz * 0.16).clamp(3.5, 9.0);
-            div().h(px(sz)).flex().items_center().justify_center().child(
-                div()
-                    .h(px(sz))
-                    .flex()
-                    .items_center()
-                    .gap(px((bar_w * 0.7).max(3.0)))
-                    .with_animation(
-                        id,
-                        Animation::new(Duration::from_millis(950)).repeat(),
-                        move |d, phase| {
-                            let mut row = d;
-                            for i in 0..4 {
-                                let wave = ((phase * std::f32::consts::TAU - i as f32 * 0.8).sin()
-                                    + 1.0)
-                                    * 0.5;
-                                let h = sz * (0.34 + 0.62 * wave);
-                                row = row.child(
-                                    div()
-                                        .w(px(bar_w))
-                                        .h(px(h))
-                                        .rounded(px(2.0))
-                                        .bg(rgba_with_alpha(accent, 0.5 + 0.5 * wave)),
-                                );
-                            }
-                            row
-                        },
-                    ),
-            )
+            div()
+                .h(px(sz))
+                .flex()
+                .items_center()
+                .justify_center()
+                .child(
+                    div()
+                        .h(px(sz))
+                        .flex()
+                        .items_center()
+                        .gap(px((bar_w * 0.7).max(3.0)))
+                        .with_animation(
+                            id,
+                            Animation::new(Duration::from_millis(950)).repeat(),
+                            move |d, phase| {
+                                let mut row = d;
+                                for i in 0..4 {
+                                    let wave = ((phase * std::f32::consts::TAU - i as f32 * 0.8)
+                                        .sin()
+                                        + 1.0)
+                                        * 0.5;
+                                    let h = sz * (0.34 + 0.62 * wave);
+                                    row = row.child(
+                                        div()
+                                            .w(px(bar_w))
+                                            .h(px(h))
+                                            .rounded(px(2.0))
+                                            .bg(rgba_with_alpha(accent, 0.5 + 0.5 * wave)),
+                                    );
+                                }
+                                row
+                            },
+                        ),
+                )
         }
     }
 }
 
 /// Absolute blocking loading overlay (`LoadingOverlay`) that occludes pointer events over its
 /// parent `relative` container while `cfg.visible` is `true`.
-pub fn loading_overlay(
-    t: FluentTheme,
-    id: &'static str,
-    cfg: &LoadingOverlayConfig,
-) -> Div {
+pub fn loading_overlay(t: FluentTheme, id: &'static str, cfg: &LoadingOverlayConfig) -> Div {
     if !cfg.visible {
         return div();
     }
@@ -224,10 +232,7 @@ pub enum PopoverWidth {
     Auto,
     Target,
     Px(f32),
-    MatchAnchor {
-        key: SharedString,
-        fallback_px: f32,
-    },
+    MatchAnchor { key: SharedString, fallback_px: f32 },
 }
 
 impl PopoverWidth {

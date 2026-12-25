@@ -300,9 +300,7 @@ pub(super) fn tokenize_shell_line(line: &str) -> Vec<SyntaxSpan> {
             && (bytes[i + 1].is_ascii_alphabetic() || bytes[i + 1] == b'-')
         {
             let start = i;
-            while i < len
-                && (bytes[i].is_ascii_alphanumeric() || matches!(bytes[i], b'-' | b'_'))
-            {
+            while i < len && (bytes[i].is_ascii_alphanumeric() || matches!(bytes[i], b'-' | b'_')) {
                 i += 1;
             }
             push_span(&mut spans, start, i, SyntaxTokenKind::Lifetime);

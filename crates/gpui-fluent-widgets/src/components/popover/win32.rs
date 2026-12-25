@@ -120,16 +120,15 @@ pub(super) fn resize_hwnd_noactivate(hwnd: isize, scale: f32, logical_size: Size
     let mut wr = Rect::default();
     let mut cr = Rect::default();
     unsafe {
-        let (frame_w, frame_h) = if GetWindowRect(hwnd, &mut wr) != 0
-            && GetClientRect(hwnd, &mut cr) != 0
-        {
-            (
-                ((wr.right - wr.left) - (cr.right - cr.left)).max(0),
-                ((wr.bottom - wr.top) - (cr.bottom - cr.top)).max(0),
-            )
-        } else {
-            (0, 0)
-        };
+        let (frame_w, frame_h) =
+            if GetWindowRect(hwnd, &mut wr) != 0 && GetClientRect(hwnd, &mut cr) != 0 {
+                (
+                    ((wr.right - wr.left) - (cr.right - cr.left)).max(0),
+                    ((wr.bottom - wr.top) - (cr.bottom - cr.top)).max(0),
+                )
+            } else {
+                (0, 0)
+            };
         SetWindowPos(
             hwnd,
             0,

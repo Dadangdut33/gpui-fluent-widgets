@@ -58,32 +58,23 @@ pub(crate) fn demo_autocomplete_catalog() -> Vec<ComboboxOption> {
             .with_description("Memory-safe systems programming language"),
         ComboboxOption::new("gpui", "GPUI 0.3")
             .with_description("GPU-accelerated desktop UI framework"),
-        ComboboxOption::new("tokio", "Tokio")
-            .with_description("Asynchronous Rust runtime"),
-        ComboboxOption::new("serde", "Serde")
-            .with_description("Zero-copy serialization framework"),
-        ComboboxOption::new("wgpu", "WGPU")
-            .with_description("Cross-platform safe graphics API"),
+        ComboboxOption::new("tokio", "Tokio").with_description("Asynchronous Rust runtime"),
+        ComboboxOption::new("serde", "Serde").with_description("Zero-copy serialization framework"),
+        ComboboxOption::new("wgpu", "WGPU").with_description("Cross-platform safe graphics API"),
         ComboboxOption::new("directx", "DirectX 11")
             .with_description("Windows hardware graphics pipeline"),
         ComboboxOption::new("vulkan", "Vulkan")
             .with_description("Low-overhead cross-platform GPU API"),
-        ComboboxOption::new("metal", "Metal")
-            .with_description("Hardware-accelerated rendering"),
-        ComboboxOption::new("ts", "TypeScript")
-            .with_description("Statically typed JavaScript"),
+        ComboboxOption::new("metal", "Metal").with_description("Hardware-accelerated rendering"),
+        ComboboxOption::new("ts", "TypeScript").with_description("Statically typed JavaScript"),
         ComboboxOption::new("wasm", "WebAssembly")
             .with_description("Portable binary compilation target"),
-        ComboboxOption::new("sqlite", "SQLite")
-            .with_description("Embedded relational SQL engine"),
+        ComboboxOption::new("sqlite", "SQLite").with_description("Embedded relational SQL engine"),
         ComboboxOption::new("duckdb", "DuckDB")
             .with_description("In-process analytical SQL database"),
-        ComboboxOption::new("polars", "Polars")
-            .with_description("Fast Rust DataFrames library"),
-        ComboboxOption::new("axum", "Axum")
-            .with_description("Ergonomic async web framework"),
-        ComboboxOption::new("python", "Python")
-            .with_description("General-purpose & AI scripting"),
+        ComboboxOption::new("polars", "Polars").with_description("Fast Rust DataFrames library"),
+        ComboboxOption::new("axum", "Axum").with_description("Ergonomic async web framework"),
+        ComboboxOption::new("python", "Python").with_description("General-purpose & AI scripting"),
         ComboboxOption::new("zig", "Zig")
             .with_description("Minimal systems language with comptime"),
     ]

@@ -3,11 +3,7 @@ use crate::doc_kit::{ComponentDoc, PropDoc, StyleTokenDoc, doc_page_header, doc_
 use gpui::*;
 use gpui_fluent_widgets::prelude::*;
 
-pub(crate) fn render_tab_bar_page(
-    app: &DemoApp,
-    t: FluentTheme,
-    cx: &mut Context<DemoApp>,
-) -> Div {
+pub(crate) fn render_tab_bar_page(app: &DemoApp, t: FluentTheme, cx: &mut Context<DemoApp>) -> Div {
     let code = format!(
         r#"// Open tabs: {} • Active: "{}"
 tab_bar(
@@ -96,9 +92,18 @@ tab_bar(t, "docs", &tabs, &self.active_tab, on_select, on_close, Some(Box::new(o
                 summary: "Supports leading icons, per-tab close buttons, and adding new tabs live.",
                 props: &[
                     PropDoc::new("tabs", "&[TabItem]", "—", "List of open tab descriptors."),
-                    PropDoc::new("on_add", "Option<ClickHandler>", "None", "Shows the trailing `+` button when supplied."),
+                    PropDoc::new(
+                        "on_add",
+                        "Option<ClickHandler>",
+                        "None",
+                        "Shows the trailing `+` button when supplied.",
+                    ),
                 ],
-                style_tokens: &[StyleTokenDoc::color("t.bg_card", t.bg_card, "Active tab surface")],
+                style_tokens: &[StyleTokenDoc::color(
+                    "t.bg_card",
+                    t.bg_card,
+                    "Active tab surface",
+                )],
                 style_notes: &["Try clicking `+` to open new tabs and `×` to close them."],
                 code,
                 typical_code,

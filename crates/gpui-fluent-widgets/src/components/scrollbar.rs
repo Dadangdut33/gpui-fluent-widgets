@@ -171,7 +171,10 @@ pub fn handle_fluent_scroll_event(
         if let Some(r) = map.borrow().get(key)
             && r.animating
         {
-            (r.engine_y.target.clamp(0.0, max_y), r.engine_x.target.clamp(0.0, max_x))
+            (
+                r.engine_y.target.clamp(0.0, max_y),
+                r.engine_x.target.clamp(0.0, max_x),
+            )
         } else {
             (pre_y, pre_x)
         }
@@ -207,7 +210,11 @@ pub fn handle_fluent_scroll_event(
     if !smooth_on {
         if shift_x && can_move_x {
             let next_x = (pre_x + req_dx).clamp(0.0, max_x);
-            let keep_y = if allow_y { pre_y } else { (-f32::from(cur_off.y)).clamp(0.0, max_y) };
+            let keep_y = if allow_y {
+                pre_y
+            } else {
+                (-f32::from(cur_off.y)).clamp(0.0, max_y)
+            };
             handle.set_offset(point(px(-next_x), px(-keep_y)));
             window.refresh();
         }
@@ -267,10 +274,7 @@ pub fn handle_fluent_scroll_event(
 
         let (ny, my) = runner.engine_y.step(0.65);
         let (nx, mx) = runner.engine_x.step(0.65);
-        handle.set_offset(point(
-            px(-nx.clamp(0.0, max_x)),
-            px(-ny.clamp(0.0, max_y)),
-        ));
+        handle.set_offset(point(px(-nx.clamp(0.0, max_x)), px(-ny.clamp(0.0, max_y))));
 
         let needs_anim = my || mx;
         if needs_anim && !runner.animating {

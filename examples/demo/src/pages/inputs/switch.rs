@@ -6,11 +6,7 @@ use crate::doc_kit::{
 use gpui::*;
 use gpui_fluent_widgets::prelude::*;
 
-pub(crate) fn render_switch_page(
-    app: &DemoApp,
-    t: FluentTheme,
-    cx: &mut Context<DemoApp>,
-) -> Div {
+pub(crate) fn render_switch_page(app: &DemoApp, t: FluentTheme, cx: &mut Context<DemoApp>) -> Div {
     let code = format!(
         r#"switch_button(
     t, "autosave", {}, "Enabled", "Disabled",

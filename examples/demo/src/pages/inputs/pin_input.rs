@@ -103,8 +103,7 @@ cx.subscribe(&otp, |this, _, ev: &PinInputEvent, cx| {
                 cx.listener(|this, _, _, cx| {
                     this.pin_alphanumeric = !this.pin_alphanumeric;
                     let a = this.pin_alphanumeric;
-                    this.pin_input
-                        .update(cx, |p, cx| p.set_alphanumeric(a, cx));
+                    this.pin_input.update(cx, |p, cx| p.set_alphanumeric(a, cx));
                     cx.notify();
                 }),
             ),

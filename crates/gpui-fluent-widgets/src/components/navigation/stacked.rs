@@ -62,9 +62,7 @@ pub fn animated_stacked_widget(
                 StackedTransition::PopUp | StackedTransition::Entrance => {
                     d.opacity(0.2 + 0.8 * p).mt(px((1.0 - p) * 14.0))
                 }
-                StackedTransition::DrillIn => {
-                    d.opacity(0.2 + 0.8 * p).ml(px((1.0 - p) * 20.0))
-                }
+                StackedTransition::DrillIn => d.opacity(0.2 + 0.8 * p).ml(px((1.0 - p) * 20.0)),
             }),
     )
 }

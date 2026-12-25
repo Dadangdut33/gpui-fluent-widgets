@@ -164,17 +164,9 @@ impl Render for PopupWindowRoot {
         };
 
         let layout_box = if fit_w {
-            div()
-                .size_full()
-                .flex()
-                .items_start()
-                .child(content_shell)
+            div().size_full().flex().items_start().child(content_shell)
         } else {
-            div()
-                .size_full()
-                .flex()
-                .flex_col()
-                .child(content_shell)
+            div().size_full().flex().flex_col().child(content_shell)
         };
 
         let animated = fluent_fade_in(self.motion, "fluent-popup-win-enter", 110.0, layout_box);

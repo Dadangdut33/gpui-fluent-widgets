@@ -62,7 +62,11 @@ impl FluentDataTable {
                     .flex()
                     .items_center()
                     .gap(px(7.0))
-                    .child(div().flex_1().child(progress_bar(t, pct / 100.0, 5.0, false)))
+                    .child(
+                        div()
+                            .flex_1()
+                            .child(progress_bar(t, pct / 100.0, 5.0, false)),
+                    )
                     .child(
                         div()
                             .w(px(32.0))
@@ -178,12 +182,7 @@ impl FluentDataTable {
                         MouseButton::Left,
                         cx.listener(move |this, ev: &MouseDownEvent, _, cx| {
                             cx.stop_propagation();
-                            this.toggle_row_selection(
-                                visible_pos,
-                                &f_sel,
-                                ev.modifiers.shift,
-                                cx,
-                            );
+                            this.toggle_row_selection(visible_pos, &f_sel, ev.modifiers.shift, cx);
                         }),
                     )
                     .child(
@@ -445,31 +444,21 @@ impl FluentDataTable {
             }
         }
 
-        div()
-            .w_full()
-            .flex()
-            .flex_col()
-            .child(line)
-            .child(
-                div()
-                    .w_full()
-                    .px(px(46.0))
-                    .py(px(10.0))
-                    .bg(t.bg_window)
-                    .border_b_1()
-                    .border_color(t.border_subtle)
-                    .flex()
-                    .flex_col()
-                    .gap(px(6.0))
-                    .when_some(row.detail_summary.clone(), |d, summary| {
-                        d.child(
-                            div()
-                                .text_xs()
-                                .text_color(t.text_secondary)
-                                .child(summary),
-                        )
-                    })
-                    .child(detail_grid),
-            )
+        div().w_full().flex().flex_col().child(line).child(
+            div()
+                .w_full()
+                .px(px(46.0))
+                .py(px(10.0))
+                .bg(t.bg_window)
+                .border_b_1()
+                .border_color(t.border_subtle)
+                .flex()
+                .flex_col()
+                .gap(px(6.0))
+                .when_some(row.detail_summary.clone(), |d, summary| {
+                    d.child(div().text_xs().text_color(t.text_secondary).child(summary))
+                })
+                .child(detail_grid),
+        )
     }
 }

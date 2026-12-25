@@ -128,12 +128,13 @@ pub fn anchored_popover(
 ) -> Div {
     let mut wrap = div().relative().child(trigger);
     if open {
-        let mut floating = div()
-            .absolute()
-            .occlude()
-            .on_mouse_down(MouseButton::Left, |_, _, cx| {
-                cx.stop_propagation();
-            });
+        let mut floating =
+            div()
+                .absolute()
+                .occlude()
+                .on_mouse_down(MouseButton::Left, |_, _, cx| {
+                    cx.stop_propagation();
+                });
         floating = match placement {
             PopoverPlacement::BottomStart | PopoverPlacement::Bottom => {
                 floating.top(relative(1.0)).left_0().mt(px(gap_px))
@@ -150,9 +151,8 @@ pub fn anchored_popover(
                 floating.right(relative(1.0)).top_0().mr(px(gap_px))
             }
         };
-        wrap = wrap.child(
-            deferred(floating.shadow_lg().rounded(px(8.0)).child(panel)).with_priority(20),
-        );
+        wrap = wrap
+            .child(deferred(floating.shadow_lg().rounded(px(8.0)).child(panel)).with_priority(20));
     }
     wrap
 }

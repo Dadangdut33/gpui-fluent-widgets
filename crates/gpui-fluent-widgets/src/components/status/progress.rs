@@ -113,14 +113,13 @@ pub(crate) fn paint_smooth_arc(
     let step = total_sweep / segments as f32;
     let cw = total_sweep > 0.0;
 
-    let mut builder = PathBuilder::stroke(px(stroke_px)).with_style(PathStyle::Stroke(
-        StrokeOptions {
+    let mut builder =
+        PathBuilder::stroke(px(stroke_px)).with_style(PathStyle::Stroke(StrokeOptions {
             line_width: stroke_px,
             line_cap: if full_circle { LineCap::Butt } else { line_cap },
             line_join: LineJoin::Round,
             miter_limit: 4.0,
-        },
-    ));
+        }));
 
     let p0 = point(
         px(cx + start_angle.cos() * radius),
@@ -215,7 +214,8 @@ pub fn indeterminate_progress_ring(
     size_px: f32,
     stroke_px: f32,
 ) -> Div {
-    let head = ((phase.fract() + 1.0).fract()) * std::f32::consts::TAU - std::f32::consts::FRAC_PI_2;
+    let head =
+        ((phase.fract() + 1.0).fract()) * std::f32::consts::TAU - std::f32::consts::FRAC_PI_2;
     let track_color = t.bg_control;
     let fill_color = t.accent;
     div().w(px(size_px)).h(px(size_px)).child(
@@ -269,15 +269,14 @@ pub fn indeterminate_progress_ring_animated(
     if !running {
         return progress_ring(t, 0.0, size_px, stroke_px);
     }
-    div().w(px(size_px)).h(px(size_px)).child(
-        div()
-            .size_full()
-            .with_animation(
-                id,
-                Animation::new(std::time::Duration::from_millis(1150)).repeat(),
-                move |d, phase| d.child(indeterminate_progress_ring(t, phase, size_px, stroke_px)),
-            ),
-    )
+    div()
+        .w(px(size_px))
+        .h(px(size_px))
+        .child(div().size_full().with_animation(
+            id,
+            Animation::new(std::time::Duration::from_millis(1150)).repeat(),
+            move |d, phase| d.child(indeterminate_progress_ring(t, phase, size_px, stroke_px)),
+        ))
 }
 
 /// Download progress card with title, pill percentage, progress bar, and detail caption.

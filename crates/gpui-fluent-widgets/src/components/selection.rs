@@ -119,15 +119,16 @@ pub fn fluent_switch(t: FluentTheme, on: bool) -> Div {
 pub fn fluent_switch_animated(t: FluentTheme, id: impl Into<ElementId>, on: bool) -> Div {
     let target = if on { 1.0_f32 } else { 0.0_f32 };
     let thumb_col = if on { t.accent_text } else { t.text_secondary };
-    let thumb = div()
-        .rounded(px(999.0))
-        .bg(thumb_col)
-        .with_spring(id, t.motion.spring(target), |d, v| {
-            let clamped = v.clamp(0.0, 1.0);
-            let sz = 12.0 + 2.0 * clamped;
-            let ml = 2.0 + clamped * 18.0;
-            d.w(px(sz)).h(px(sz)).ml(px(ml))
-        });
+    let thumb =
+        div()
+            .rounded(px(999.0))
+            .bg(thumb_col)
+            .with_spring(id, t.motion.spring(target), |d, v| {
+                let clamped = v.clamp(0.0, 1.0);
+                let sz = 12.0 + 2.0 * clamped;
+                let ml = 2.0 + clamped * 18.0;
+                d.w(px(sz)).h(px(sz)).ml(px(ml))
+            });
 
     div()
         .w(px(38.0))
@@ -330,15 +331,14 @@ pub fn subtitle_radio_button(
                 .justify_center()
                 .when(selected, |d| {
                     let dot_anim = t.motion.animation(130.0, FluentAnimationType::FastInvoke);
-                    d.child(
-                        div()
-                            .rounded(px(999.0))
-                            .bg(t.accent_text)
-                            .with_animation("sub-rb-dot", dot_anim, |el, p| {
-                                let sz = 2.0 + 4.0 * p;
-                                el.w(px(sz)).h(px(sz)).opacity(p)
-                            }),
-                    )
+                    d.child(div().rounded(px(999.0)).bg(t.accent_text).with_animation(
+                        "sub-rb-dot",
+                        dot_anim,
+                        |el, p| {
+                            let sz = 2.0 + 4.0 * p;
+                            el.w(px(sz)).h(px(sz)).opacity(p)
+                        },
+                    ))
                 }),
         )
         .child(

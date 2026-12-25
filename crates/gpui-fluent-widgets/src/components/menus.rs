@@ -98,17 +98,16 @@ pub fn round_menu_with_submenus(
         .map(|parent| {
             let cb_sub = Rc::clone(&cb);
             let sub_id = SharedString::from(format!("{id_prefix}-sub-{}", parent.id));
-            div()
-                .border_l_1()
-                .border_color(t.border_subtle)
-                .child(crate::common::anim::fluent_fade_in(
+            div().border_l_1().border_color(t.border_subtle).child(
+                crate::common::anim::fluent_fade_in(
                     t.motion,
                     sub_id,
                     110.0,
                     round_menu_column(t, id_prefix, &parent.children, move |id, w, cx| {
                         cb_sub(id, w, cx);
                     }),
-                ))
+                ),
+            )
         });
     div()
         .rounded(px(8.0))
@@ -118,9 +117,14 @@ pub fn round_menu_with_submenus(
         .overflow_hidden()
         .flex()
         .items_stretch()
-        .child(round_menu_column(t, id_prefix, actions, move |id, w, cx| {
-            cb_root(id, w, cx);
-        }))
+        .child(round_menu_column(
+            t,
+            id_prefix,
+            actions,
+            move |id, w, cx| {
+                cb_root(id, w, cx);
+            },
+        ))
         .when_some(child_panel, |d, panel| d.child(panel))
 }
 

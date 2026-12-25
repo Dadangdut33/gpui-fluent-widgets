@@ -134,7 +134,9 @@ pub fn fluent_multi_select_dropdown(
             if cfg.hide_picked_options && selected_values.iter().any(|v| v == &o.value) {
                 return false;
             }
-            q.is_empty() || o.label.to_lowercase().contains(&q) || o.value.to_lowercase().contains(&q)
+            q.is_empty()
+                || o.label.to_lowercase().contains(&q)
+                || o.value.to_lowercase().contains(&q)
         })
         .map(|o| {
             let mut copy = o.clone();
@@ -146,11 +148,8 @@ pub fn fluent_multi_select_dropdown(
         .collect();
 
     let footer = cfg.max_values.map(|max| {
-        combobox_footer(
-            t,
-            format!("Selected {} / {max} max", selected_values.len()),
-        )
-        .into_any_element()
+        combobox_footer(t, format!("Selected {} / {max} max", selected_values.len()))
+            .into_any_element()
     });
 
     combobox_dropdown(

@@ -111,7 +111,11 @@ pub fn combobox_chevron(t: FluentTheme, is_open: bool) -> Div {
         .cursor_pointer()
         .hover(move |s| s.bg(t.bg_control_hover))
         .child(fluent_icon(
-            if is_open { "chevron-up" } else { "chevron-down" },
+            if is_open {
+                "chevron-up"
+            } else {
+                "chevron-down"
+            },
             12.0,
             t.text_secondary,
         ))
@@ -234,13 +238,16 @@ pub fn combobox_options_list(
         let val = opt.value.clone();
         let cb_c = Rc::clone(&cb);
 
-        let check_el = div().w(px(14.0)).flex().justify_center().flex_shrink_0().child(
-            if is_selected {
+        let check_el = div()
+            .w(px(14.0))
+            .flex()
+            .justify_center()
+            .flex_shrink_0()
+            .child(if is_selected {
                 fluent_icon("check", 12.0, t.accent).into_any_element()
             } else {
                 div().into_any_element()
-            },
-        );
+            });
 
         let mut row = div()
             .id(SharedString::from(format!("{id_prefix}-opt-{idx}")))

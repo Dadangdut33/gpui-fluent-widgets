@@ -41,36 +41,31 @@ for (idx, label) in stages.iter().enumerate() {
         );
     }
 
-    let preview = div()
-        .flex()
-        .flex_col()
-        .gap(px(12.0))
-        .child(step_row)
-        .child(
-            group_layout()
-                .gap(SpacingSize::Sm)
-                .child(push_button(
-                    t,
-                    "stp-prev",
-                    "Previous",
-                    ButtonVariant::Standard,
-                    cx.listener(|this, _, _, cx| {
-                        this.step_idx = this.step_idx.saturating_sub(1);
-                        cx.notify();
-                    }),
-                ))
-                .child(push_button(
-                    t,
-                    "stp-next",
-                    "Next Step",
-                    ButtonVariant::Primary,
-                    cx.listener(|this, _, _, cx| {
-                        this.step_idx = (this.step_idx + 1).min(3);
-                        cx.notify();
-                    }),
-                ))
-                .build(),
-        );
+    let preview = div().flex().flex_col().gap(px(12.0)).child(step_row).child(
+        group_layout()
+            .gap(SpacingSize::Sm)
+            .child(push_button(
+                t,
+                "stp-prev",
+                "Previous",
+                ButtonVariant::Standard,
+                cx.listener(|this, _, _, cx| {
+                    this.step_idx = this.step_idx.saturating_sub(1);
+                    cx.notify();
+                }),
+            ))
+            .child(push_button(
+                t,
+                "stp-next",
+                "Next Step",
+                ButtonVariant::Primary,
+                cx.listener(|this, _, _, cx| {
+                    this.step_idx = (this.step_idx + 1).min(3);
+                    cx.notify();
+                }),
+            ))
+            .build(),
+    );
 
     div()
         .flex()
@@ -92,11 +87,25 @@ for (idx, label) in stages.iter().enumerate() {
                 qt_equiv: "StepBar / FluentStepper",
                 summary: "Tracks completed, active, and upcoming wizard stages cleanly.",
                 props: &[
-                    PropDoc::new("step_number", "usize", "1", "1-based step index shown inside the indicator circle."),
-                    PropDoc::new("completed / active", "bool", "false", "Switches between checkmark, accent ring, and pending styling."),
+                    PropDoc::new(
+                        "step_number",
+                        "usize",
+                        "1",
+                        "1-based step index shown inside the indicator circle.",
+                    ),
+                    PropDoc::new(
+                        "completed / active",
+                        "bool",
+                        "false",
+                        "Switches between checkmark, accent ring, and pending styling.",
+                    ),
                 ],
                 style_tokens: &[
-                    StyleTokenDoc::color("t.accent", t.accent, "Active & completed step indicators"),
+                    StyleTokenDoc::color(
+                        "t.accent",
+                        t.accent,
+                        "Active & completed step indicators",
+                    ),
                     StyleTokenDoc::color("t.bg_control", t.bg_control, "Upcoming step circle"),
                 ],
                 style_notes: &["Click any step circle directly or use the Previous/Next buttons."],

@@ -9,11 +9,7 @@ use gpui_fluent_widgets::prelude::*;
 // ===========================================================================
 // 5. GALLERY PAGE
 // ===========================================================================
-pub(crate) fn render_gallery_page(
-    app: &DemoApp,
-    t: FluentTheme,
-    cx: &mut Context<DemoApp>,
-) -> Div {
+pub(crate) fn render_gallery_page(app: &DemoApp, t: FluentTheme, cx: &mut Context<DemoApp>) -> Div {
     let code = format!(
         r#"{}(
     t, "gal", &self.items, {}, {:.0},

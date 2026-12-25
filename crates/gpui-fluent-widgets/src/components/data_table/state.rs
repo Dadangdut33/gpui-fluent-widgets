@@ -108,25 +108,23 @@ impl FluentDataTable {
         });
 
         let mut subs = Vec::new();
-        subs.push(cx.subscribe(
-            &search_input,
-            |this, _, ev: &TextInputEvent, cx| {
+        subs.push(
+            cx.subscribe(&search_input, |this, _, ev: &TextInputEvent, cx| {
                 if let TextInputEvent::Changed(txt) = ev {
                     this.global_query = txt.clone();
                     this.page = 0;
                     this.cache_dirty = true;
                     cx.notify();
                 }
-            },
-        ));
-        subs.push(cx.subscribe(
-            &cell_editor,
-            |this, _, ev: &TextInputEvent, cx| {
+            }),
+        );
+        subs.push(
+            cx.subscribe(&cell_editor, |this, _, ev: &TextInputEvent, cx| {
                 if let TextInputEvent::Submit(val) = ev {
                     this.commit_inline_edit(val.clone(), cx);
                 }
-            },
-        ));
+            }),
+        );
 
         let col_count = columns.len();
         let mut filter_inputs = HashMap::new();

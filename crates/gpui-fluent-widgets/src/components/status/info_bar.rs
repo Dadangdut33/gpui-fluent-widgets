@@ -205,17 +205,14 @@ pub fn info_bar_toast_card(
 
     if show_progress && let Some(dur_ms) = duration_ms {
         let frac = remaining_fraction.unwrap_or(1.0).clamp(0.0, 1.0);
-        let anim_bar = div()
-            .h_full()
-            .bg(fg)
-            .with_animation(
-                SharedString::from(format!("infobar-timer-{id}")),
-                Animation::new(std::time::Duration::from_millis(dur_ms.max(200))),
-                move |el, p| {
-                    let rem = (1.0 - p).min(frac).max(0.0);
-                    el.w(relative(rem))
-                },
-            );
+        let anim_bar = div().h_full().bg(fg).with_animation(
+            SharedString::from(format!("infobar-timer-{id}")),
+            Animation::new(std::time::Duration::from_millis(dur_ms.max(200))),
+            move |el, p| {
+                let rem = (1.0 - p).min(frac).max(0.0);
+                el.w(relative(rem))
+            },
+        );
         card = card.child(
             div()
                 .w_full()

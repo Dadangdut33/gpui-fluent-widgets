@@ -6,11 +6,7 @@ use crate::doc_kit::{
 use gpui::*;
 use gpui_fluent_widgets::prelude::*;
 
-pub(crate) fn render_slider_page(
-    app: &DemoApp,
-    t: FluentTheme,
-    cx: &mut Context<DemoApp>,
-) -> Div {
+pub(crate) fn render_slider_page(app: &DemoApp, t: FluentTheme, cx: &mut Context<DemoApp>) -> Div {
     let code = format!(
         r#"// 1. Horizontal Slider
 fluent_slider_with_style("vol", t, {:.2}, {}, on_change);

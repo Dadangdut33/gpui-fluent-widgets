@@ -120,7 +120,9 @@ pub fn apply_window_backdrop(window: &Window, t: FluentTheme) {
             }
         }
 
-        if (backdrop_changed || dark_changed) && let Some(hwnd) = hwnd {
+        if (backdrop_changed || dark_changed)
+            && let Some(hwnd) = hwnd
+        {
             unsafe {
                 SetWindowPos(
                     hwnd,
@@ -267,10 +269,7 @@ fn caption_maximize_glyph(color: Rgba, maximized: bool) -> impl IntoElement {
             if maximized {
                 // Overlapping restore double-square glyph (Windows 11 Fluent)
                 window.paint_quad(PaintQuad {
-                    bounds: Bounds::new(
-                        point(px(cx - 5.0), px(cy - 3.0)),
-                        size(px(8.0), px(8.0)),
-                    ),
+                    bounds: Bounds::new(point(px(cx - 5.0), px(cy - 3.0)), size(px(8.0), px(8.0))),
                     corner_radii: Corners::all(px(1.0)),
                     background: rgba(0x00000000).into(),
                     border_widths: Edges::all(px(1.0)),
@@ -373,7 +372,9 @@ pub fn fluent_frameless_title_bar(
                         .flex()
                         .items_center()
                         .gap(px(8.0))
-                        .when_some(config.icon, |d, ic| d.child(fluent_icon(ic, 15.0, t.accent)))
+                        .when_some(config.icon, |d, ic| {
+                            d.child(fluent_icon(ic, 15.0, t.accent))
+                        })
                         .child(
                             div()
                                 .text_xs()

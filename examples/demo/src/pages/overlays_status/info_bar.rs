@@ -242,11 +242,7 @@ self.toasts.push_with_theme(
                 ],
                 app.toast_override_pos.map(pos_to_id).unwrap_or("inh"),
                 cx.listener(move |this, v: &String, _, cx| {
-                    this.toast_override_pos = if v == "inh" {
-                        None
-                    } else {
-                        Some(id_to_pos(v))
-                    };
+                    this.toast_override_pos = if v == "inh" { None } else { Some(id_to_pos(v)) };
                     cx.notify();
                 }),
             ),

@@ -12,11 +12,7 @@ pub(super) fn tokenize_html_line(line: &str, state: &mut u64) -> Vec<SyntaxSpan>
         if *state == 5 {
             let start = i;
             while i < len {
-                if i + 2 < len
-                    && bytes[i] == b'-'
-                    && bytes[i + 1] == b'-'
-                    && bytes[i + 2] == b'>'
-                {
+                if i + 2 < len && bytes[i] == b'-' && bytes[i + 1] == b'-' && bytes[i + 2] == b'>' {
                     i += 3;
                     *state = 0;
                     break;
@@ -29,11 +25,7 @@ pub(super) fn tokenize_html_line(line: &str, state: &mut u64) -> Vec<SyntaxSpan>
 
         if bytes[i] == b'<' {
             // Comment `<!-- ... -->`
-            if i + 3 < len
-                && bytes[i + 1] == b'!'
-                && bytes[i + 2] == b'-'
-                && bytes[i + 3] == b'-'
-            {
+            if i + 3 < len && bytes[i + 1] == b'!' && bytes[i + 2] == b'-' && bytes[i + 3] == b'-' {
                 let start = i;
                 *state = 5;
                 i += 4;
@@ -228,9 +220,7 @@ pub(super) fn tokenize_css_line(line: &str, state: &mut u64) -> Vec<SyntaxSpan> 
         }
 
         // Class selector `.btn-primary`
-        if b == b'.'
-            && i + 1 < len
-            && (bytes[i + 1].is_ascii_alphabetic() || bytes[i + 1] == b'_')
+        if b == b'.' && i + 1 < len && (bytes[i + 1].is_ascii_alphabetic() || bytes[i + 1] == b'_')
         {
             let start = i;
             i += 1;

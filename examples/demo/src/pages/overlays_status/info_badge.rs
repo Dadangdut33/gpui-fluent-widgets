@@ -39,7 +39,13 @@ icon_info_badge(t, InfoBadgeLevel::{:?}, "check", 22.0);"#,
             "Numeric InfoBadge",
             "Unread counter pill overlaid on a button",
             info_badge_overlay(
-                push_button(t, "bdg-inbox", "Inbox", ButtonVariant::Standard, |_, _, _| {}),
+                push_button(
+                    t,
+                    "bdg-inbox",
+                    "Inbox",
+                    ButtonVariant::Standard,
+                    |_, _, _| {},
+                ),
                 info_badge(t, app.badge_level, "12"),
                 app.badge_pos,
             ),
@@ -49,7 +55,13 @@ icon_info_badge(t, InfoBadgeLevel::{:?}, "check", 22.0);"#,
             "Dot InfoBadge",
             "Minimal status indicator dot",
             info_badge_overlay(
-                push_button(t, "bdg-sync", "Sync Status", ButtonVariant::Standard, |_, _, _| {}),
+                push_button(
+                    t,
+                    "bdg-sync",
+                    "Sync Status",
+                    ButtonVariant::Standard,
+                    |_, _, _| {},
+                ),
                 dot_info_badge(t, app.badge_level, 9.0),
                 app.badge_pos,
             ),
@@ -61,7 +73,12 @@ icon_info_badge(t, InfoBadgeLevel::{:?}, "check", 22.0);"#,
             group_layout()
                 .gap(SpacingSize::Md)
                 .child(icon_info_badge(t, app.badge_level, "check", 22.0))
-                .child(icon_info_badge(t, InfoBadgeLevel::Warning, "alert-triangle", 22.0))
+                .child(icon_info_badge(
+                    t,
+                    InfoBadgeLevel::Warning,
+                    "alert-triangle",
+                    22.0,
+                ))
                 .child(icon_info_badge(t, InfoBadgeLevel::Error, "close", 22.0))
                 .build(),
         ));
@@ -77,7 +94,12 @@ icon_info_badge(t, InfoBadgeLevel::{:?}, "check", 22.0);"#,
             param_segment(
                 t,
                 "bdg-lvl",
-                &[("att", "Accent"), ("ok", "Success"), ("wrn", "Warn"), ("err", "Error")],
+                &[
+                    ("att", "Accent"),
+                    ("ok", "Success"),
+                    ("wrn", "Warn"),
+                    ("err", "Error"),
+                ],
                 match app.badge_level {
                     InfoBadgeLevel::Success => "ok",
                     InfoBadgeLevel::Warning => "wrn",

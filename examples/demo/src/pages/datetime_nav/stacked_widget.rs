@@ -33,9 +33,18 @@ animated_stacked_widget(
 )"#;
 
     let panels = [
-        ("Overview Panel", "First stacked view with smooth GPU entrance transition."),
-        ("Analytics Panel", "Second stacked view — notice the motion honors `t.motion` preset."),
-        ("Deployments Panel", "Third stacked view with PopUp / DrillIn / Opacity transitions."),
+        (
+            "Overview Panel",
+            "First stacked view with smooth GPU entrance transition.",
+        ),
+        (
+            "Analytics Panel",
+            "Second stacked view — notice the motion honors `t.motion` preset.",
+        ),
+        (
+            "Deployments Panel",
+            "Third stacked view with PopUp / DrillIn / Opacity transitions.",
+        ),
     ];
     let (ptitle, pdesc) = panels[app.stacked_idx % panels.len()];
 

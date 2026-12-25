@@ -77,7 +77,12 @@ if let Some(pct) = self.download_fraction {
                     app.progress_bar_h,
                     app.progress_paused,
                 ))
-                .child(progress_ring(t, app.progress_val, app.progress_ring_sz, 5.0)),
+                .child(progress_ring(
+                    t,
+                    app.progress_val,
+                    app.progress_ring_sz,
+                    5.0,
+                )),
         ))
         .child(variant_section(
             t,

@@ -129,7 +129,13 @@ pub fn time_picker_row(
                 cb_hw(&(nh, minute), w, cx);
             }),
         ))
-        .child(div().pt(px(14.0)).text_xs().text_color(t.text_muted).child(":"))
+        .child(
+            div()
+                .pt(px(14.0))
+                .text_xs()
+                .text_color(t.text_muted)
+                .child(":"),
+        )
         .child(col(
             "m",
             "Min",
@@ -143,27 +149,25 @@ pub fn time_picker_row(
         ))
         .when(use_am_pm, |d| {
             d.child(
-                div()
-                    .pt(px(14.0))
-                    .child(
-                        div()
-                            .id(SharedString::from(format!("{id_prefix}-ampm")))
-                            .h(px(30.0))
-                            .px(px(10.0))
-                            .rounded(px(5.0))
-                            .bg(t.bg_control)
-                            .border_1()
-                            .border_color(t.border_control)
-                            .flex()
-                            .items_center()
-                            .text_xs()
-                            .font_weight(FontWeight::SEMIBOLD)
-                            .text_color(t.accent)
-                            .cursor_pointer()
-                            .hover(move |s| s.bg(t.bg_control_hover))
-                            .on_click(move |_, w, cx| cb_ap(&((hour + 12) % 24, minute), w, cx))
-                            .child(am_pm),
-                    ),
+                div().pt(px(14.0)).child(
+                    div()
+                        .id(SharedString::from(format!("{id_prefix}-ampm")))
+                        .h(px(30.0))
+                        .px(px(10.0))
+                        .rounded(px(5.0))
+                        .bg(t.bg_control)
+                        .border_1()
+                        .border_color(t.border_control)
+                        .flex()
+                        .items_center()
+                        .text_xs()
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .text_color(t.accent)
+                        .cursor_pointer()
+                        .hover(move |s| s.bg(t.bg_control_hover))
+                        .on_click(move |_, w, cx| cb_ap(&((hour + 12) % 24, minute), w, cx))
+                        .child(am_pm),
+                ),
             )
         })
 }

@@ -415,12 +415,9 @@ impl DemoApp {
                 .flex()
                 .flex_col()
                 .gap(px(10.0))
-                .child(
-                    div()
-                        .text_xs()
-                        .text_color(t.text_secondary)
-                        .child("Rich arbitrary content inside a tightly auto-sized floating popup window."),
-                )
+                .child(div().text_xs().text_color(t.text_secondary).child(
+                    "Rich arbitrary content inside a tightly auto-sized floating popup window.",
+                ))
                 .child(switch_button(
                     t,
                     "mp-sw",

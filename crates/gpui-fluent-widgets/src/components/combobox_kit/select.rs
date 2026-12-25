@@ -56,7 +56,11 @@ pub fn combobox_popover_trigger(
                     .child(
                         div()
                             .text_xs()
-                            .text_color(if has_val { t.text_primary } else { t.text_muted })
+                            .text_color(if has_val {
+                                t.text_primary
+                            } else {
+                                t.text_muted
+                            })
                             .truncate()
                             .child(display),
                     ),
@@ -79,7 +83,9 @@ pub fn combobox_popover_trigger(
                                     .justify_center()
                                     .hover(move |s| s.bg(t.bg_control))
                                     .child(fluent_icon("close", 10.0, t.text_muted))
-                                    .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                                    .on_mouse_down(MouseButton::Left, |_, _, cx| {
+                                        cx.stop_propagation()
+                                    })
                                     .on_click(move |ev, win, cx| {
                                         cx.stop_propagation();
                                         clr(ev, win, cx);
@@ -212,7 +218,11 @@ pub fn fluent_select_trigger(
             .child(
                 div()
                     .text_xs()
-                    .text_color(if has_val { t.text_primary } else { t.text_muted })
+                    .text_color(if has_val {
+                        t.text_primary
+                    } else {
+                        t.text_muted
+                    })
                     .truncate()
                     .flex_1()
                     .min_w(px(0.0))
@@ -236,7 +246,9 @@ pub fn fluent_select_trigger(
                                     .justify_center()
                                     .hover(move |s| s.bg(t.bg_control))
                                     .child(fluent_icon("close", 10.0, t.text_muted))
-                                    .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                                    .on_mouse_down(MouseButton::Left, |_, _, cx| {
+                                        cx.stop_propagation()
+                                    })
                                     .on_click(move |ev, win, cx| {
                                         cx.stop_propagation();
                                         clr(ev, win, cx);

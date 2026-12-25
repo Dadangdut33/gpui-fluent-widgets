@@ -83,7 +83,12 @@ pub(crate) fn render_flex_page(app: &DemoApp, t: FluentTheme, cx: &mut Context<D
             param_segment(
                 t,
                 "flx-just",
-                &[("start", "Start"), ("ctr", "Center"), ("btw", "Between"), ("end", "End")],
+                &[
+                    ("start", "Start"),
+                    ("ctr", "Center"),
+                    ("btw", "Between"),
+                    ("end", "End"),
+                ],
                 match app.flex_justify {
                     LayoutJustify::Center => "ctr",
                     LayoutJustify::SpaceBetween => "btw",
@@ -108,7 +113,12 @@ pub(crate) fn render_flex_page(app: &DemoApp, t: FluentTheme, cx: &mut Context<D
             param_segment(
                 t,
                 "flx-aln",
-                &[("start", "Start"), ("ctr", "Center"), ("end", "End"), ("str", "Stretch")],
+                &[
+                    ("start", "Start"),
+                    ("ctr", "Center"),
+                    ("end", "End"),
+                    ("str", "Stretch"),
+                ],
                 match app.flex_align {
                     LayoutAlign::Center => "ctr",
                     LayoutAlign::End => "end",
@@ -133,7 +143,13 @@ pub(crate) fn render_flex_page(app: &DemoApp, t: FluentTheme, cx: &mut Context<D
             param_segment(
                 t,
                 "flx-gap",
-                &[("xs", "XS"), ("sm", "SM"), ("md", "MD"), ("lg", "LG"), ("xl", "XL")],
+                &[
+                    ("xs", "XS"),
+                    ("sm", "SM"),
+                    ("md", "MD"),
+                    ("lg", "LG"),
+                    ("xl", "XL"),
+                ],
                 match app.flex_gap {
                     SpacingSize::Xs => "xs",
                     SpacingSize::Sm => "sm",

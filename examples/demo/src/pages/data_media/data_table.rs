@@ -44,7 +44,16 @@ pub(crate) fn render_data_table_page(
     dt.smooth_scroll = {:?}; // None inherits t.scroll.smooth
     dt
 }});"#,
-        density, sel_mode, striped, col_borders, show_footer, expandable, virtualized, show_sx, show_sy, smooth_ov
+        density,
+        sel_mode,
+        striped,
+        col_borders,
+        show_footer,
+        expandable,
+        virtualized,
+        show_sx,
+        show_sy,
+        smooth_ov
     );
 
     let typical_code = r#"let columns = vec![

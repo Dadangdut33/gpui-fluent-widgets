@@ -1,6 +1,4 @@
-use super::dropdown::{
-    combobox_chevron, combobox_dropdown, combobox_empty, combobox_search_slot,
-};
+use super::dropdown::{combobox_chevron, combobox_dropdown, combobox_empty, combobox_search_slot};
 use super::pill::{PillSize, PillVariant, PillsInputConfig, fluent_pill, pills_input};
 use super::select::{SelectConfig, fluent_select_trigger};
 use crate::common::icons::fluent_icon;
@@ -158,9 +156,7 @@ pub fn fluent_tree_select_trigger(
         .iter()
         .enumerate()
         .map(|(idx, val)| {
-            let lbl = state
-                .label_for(nodes, val)
-                .unwrap_or_else(|| val.clone());
+            let lbl = state.label_for(nodes, val).unwrap_or_else(|| val.clone());
             let v = val.clone();
             let rm_c = Rc::clone(&rm);
             fluent_pill(

@@ -22,14 +22,34 @@ pub(crate) fn render_tree_view_page(
                     label: "common/".into(),
                     icon: Some("folder"),
                     children: vec![
-                        TreeNode { id: "theme".into(), label: "theme.rs".into(), icon: Some("code"), children: vec![] },
-                        TreeNode { id: "anim".into(), label: "anim.rs".into(), icon: Some("code"), children: vec![] },
+                        TreeNode {
+                            id: "theme".into(),
+                            label: "theme.rs".into(),
+                            icon: Some("code"),
+                            children: vec![],
+                        },
+                        TreeNode {
+                            id: "anim".into(),
+                            label: "anim.rs".into(),
+                            icon: Some("code"),
+                            children: vec![],
+                        },
                     ],
                 },
-                TreeNode { id: "dt".into(), label: "data_table.rs".into(), icon: Some("code"), children: vec![] },
+                TreeNode {
+                    id: "dt".into(),
+                    label: "data_table.rs".into(),
+                    icon: Some("code"),
+                    children: vec![],
+                },
             ],
         },
-        TreeNode { id: "readme".into(), label: "README.md".into(), icon: Some("file"), children: vec![] },
+        TreeNode {
+            id: "readme".into(),
+            label: "README.md".into(),
+            icon: Some("file"),
+            children: vec![],
+        },
     ];
 
     let code = format!(

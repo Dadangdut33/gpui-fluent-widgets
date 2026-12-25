@@ -51,9 +51,7 @@ impl FluentTextInput {
             move |bounds, window, _cx| {
                 let mut shaped_lines = Vec::with_capacity(raw_lines.len());
                 let mut caret_line_idx = 0usize;
-                for (i, (line_str, (sc, len))) in
-                    raw_lines.iter().zip(offsets.iter()).enumerate()
-                {
+                for (i, (line_str, (sc, len))) in raw_lines.iter().zip(offsets.iter()).enumerate() {
                     if !is_empty && caret_char >= *sc && caret_char <= sc + len {
                         caret_line_idx = i;
                     }
@@ -99,9 +97,7 @@ impl FluentTextInput {
                         {
                             continue;
                         }
-                        if !is_empty
-                            && let Some((sa, sb)) = sel_chars
-                        {
+                        if !is_empty && let Some((sa, sb)) = sel_chars {
                             let ls = *sc;
                             let le = sc + len;
                             if sb > ls && sa < le {
@@ -400,9 +396,7 @@ impl FluentTextInput {
 
                 window.with_content_mask(Some(ContentMask { bounds }), |window| {
                     // Selection highlight behind text
-                    if !is_empty
-                        && let Some((sb, eb)) = sel_bytes
-                    {
+                    if !is_empty && let Some((sb, eb)) = sel_bytes {
                         let x1 = f32::from(shaped.x_for_index(sb)) - sx;
                         let x2 = f32::from(shaped.x_for_index(eb)) - sx;
                         let left = b.origin.x + px(x1);

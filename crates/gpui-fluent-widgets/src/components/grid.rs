@@ -169,9 +169,12 @@ impl SimpleGrid {
         id: impl Into<ElementId>,
         viewport_width_px: f32,
     ) -> Div {
-        div()
-            .w_full()
-            .child(fluent_fade_in(t.motion, id, 140.0, self.build(viewport_width_px)))
+        div().w_full().child(fluent_fade_in(
+            t.motion,
+            id,
+            140.0,
+            self.build(viewport_width_px),
+        ))
     }
 }
 
@@ -402,11 +405,7 @@ impl Grid {
         let mut container = div().w_full().flex().flex_col().gap(px(gy));
 
         for row_items in rows {
-            let mut row_div = div()
-                .w_full()
-                .flex()
-                .flex_row()
-                .mx(px(-half_gx));
+            let mut row_div = div().w_full().flex().flex_row().mx(px(-half_gx));
             row_div = match self.align {
                 GridAlign::Stretch => row_div.items_stretch(),
                 GridAlign::Start => row_div.items_start(),
@@ -465,9 +464,12 @@ impl Grid {
         id: impl Into<ElementId>,
         viewport_width_px: f32,
     ) -> Div {
-        div()
-            .w_full()
-            .child(fluent_fade_in(t.motion, id, 140.0, self.build(viewport_width_px)))
+        div().w_full().child(fluent_fade_in(
+            t.motion,
+            id,
+            140.0,
+            self.build(viewport_width_px),
+        ))
     }
 }
 

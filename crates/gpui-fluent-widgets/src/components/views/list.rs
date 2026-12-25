@@ -124,12 +124,13 @@ pub fn virtualized_list_view(
         .w_full()
         .h(px(viewport_h_px.max(row_h)))
         .overflow_hidden()
-        .child(
-            div()
-                .w_full()
-                .mt(px(-sub_row_offset))
-                .child(list_view(t, id_prefix, slice, selected_id, on_select)),
-        )
+        .child(div().w_full().mt(px(-sub_row_offset)).child(list_view(
+            t,
+            id_prefix,
+            slice,
+            selected_id,
+            on_select,
+        )))
 }
 
 /// True scrollable virtualized list backed by GPUI's native `uniform_list` and Fluent scrollbar.

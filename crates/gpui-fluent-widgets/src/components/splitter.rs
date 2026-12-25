@@ -80,7 +80,10 @@ pub struct SplitterState {
 impl SplitterState {
     pub fn new(specs: Vec<SplitterPaneSpec>) -> Self {
         let total: f32 = specs.iter().map(|s| s.default_pct).sum::<f32>().max(1.0);
-        let sizes_pct = specs.iter().map(|s| s.default_pct * 100.0 / total).collect();
+        let sizes_pct = specs
+            .iter()
+            .map(|s| s.default_pct * 100.0 / total)
+            .collect();
         let collapsed = vec![false; specs.len()];
         Self {
             specs,
@@ -118,7 +121,8 @@ impl SplitterState {
         if self.collapsed[index] {
             let restore = self.specs[index].default_pct.clamp(
                 self.specs[index].min_pct,
-                (self.sizes_pct[neighbor] - self.specs[neighbor].min_pct).max(self.specs[index].min_pct),
+                (self.sizes_pct[neighbor] - self.specs[neighbor].min_pct)
+                    .max(self.specs[index].min_pct),
             );
             let taken = (self.sizes_pct[neighbor] - self.specs[neighbor].min_pct)
                 .max(0.0)
@@ -359,13 +363,8 @@ pub fn fluent_splitter(
                     .h_full()
                     .cursor(CursorStyle::ResizeLeftRight);
                 if config.with_handle {
-                    handle = handle.child(
-                        div()
-                            .w(px(3.0))
-                            .h(px(28.0))
-                            .rounded(px(999.0))
-                            .bg(grip_col),
-                    );
+                    handle =
+                        handle.child(div().w(px(3.0)).h(px(28.0)).rounded(px(999.0)).bg(grip_col));
                 }
             } else {
                 handle = handle
@@ -373,13 +372,8 @@ pub fn fluent_splitter(
                     .w_full()
                     .cursor(CursorStyle::ResizeUpDown);
                 if config.with_handle {
-                    handle = handle.child(
-                        div()
-                            .h(px(3.0))
-                            .w(px(28.0))
-                            .rounded(px(999.0))
-                            .bg(grip_col),
-                    );
+                    handle =
+                        handle.child(div().h(px(3.0)).w(px(28.0)).rounded(px(999.0)).bg(grip_col));
                 }
             }
 

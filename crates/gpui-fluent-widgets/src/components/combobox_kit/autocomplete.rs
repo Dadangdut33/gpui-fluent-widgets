@@ -107,31 +107,29 @@ pub fn fluent_autocomplete_dropdown(
     on_select: impl Fn(&String, &mut Window, &mut App) + 'static,
 ) -> Div {
     if cfg.loading {
-        let loading_body = div()
-            .w_full()
-            .px(px(12.0))
-            .py(px(14.0))
-            .flex()
-            .items_center()
-            .justify_center()
-            .gap(px(8.0))
-            .child(indeterminate_progress_ring_animated(
-                t,
-                SharedString::from(format!("{id_prefix}-ac-dd-spin")),
-                true,
-                14.0,
-                2.0,
-            ))
-            .child(
-                div()
-                    .text_xs()
-                    .text_color(t.text_muted)
-                    .child(if query.trim().is_empty() {
+        let loading_body =
+            div()
+                .w_full()
+                .px(px(12.0))
+                .py(px(14.0))
+                .flex()
+                .items_center()
+                .justify_center()
+                .gap(px(8.0))
+                .child(indeterminate_progress_ring_animated(
+                    t,
+                    SharedString::from(format!("{id_prefix}-ac-dd-spin")),
+                    true,
+                    14.0,
+                    2.0,
+                ))
+                .child(div().text_xs().text_color(t.text_muted).child(
+                    if query.trim().is_empty() {
                         "Loading suggestions...".to_string()
                     } else {
                         format!("Searching \"{}\"...", query.trim())
-                    }),
-            );
+                    },
+                ));
         return combobox_dropdown(t, None, None, loading_body, None);
     }
 

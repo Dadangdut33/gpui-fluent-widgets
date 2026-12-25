@@ -199,28 +199,40 @@ pub fn build_card(t: FluentTheme) -> Div {
         }));
 
         // Home search & combobox search inputs live refresh
-        subs.push(cx.subscribe(&home_search, |_this, _, _: &TextInputEvent, cx| {
-            cx.notify();
-        }));
-        subs.push(cx.subscribe(&cb_popover_search, |_this, _, _: &TextInputEvent, cx| {
-            cx.notify();
-        }));
-        subs.push(cx.subscribe(&select_search, |_this, _, _: &TextInputEvent, cx| {
-            cx.notify();
-        }));
-        subs.push(cx.subscribe(&tree_select_search, |_this, _, _: &TextInputEvent, cx| {
-            cx.notify();
-        }));
-        subs.push(cx.subscribe(&spin_box_entity, |this, _, ev: &SpinBoxEvent, cx| {
-            let (SpinBoxEvent::Changed(v) | SpinBoxEvent::Submitted(v)) = ev;
-            this.double_val = *v;
-            cx.notify();
-        }));
-        subs.push(cx.subscribe(&spin_int_entity, |this, _, ev: &SpinBoxEvent, cx| {
-            let (SpinBoxEvent::Changed(v) | SpinBoxEvent::Submitted(v)) = ev;
-            this.spin_val = v.round() as i64;
-            cx.notify();
-        }));
+        subs.push(
+            cx.subscribe(&home_search, |_this, _, _: &TextInputEvent, cx| {
+                cx.notify();
+            }),
+        );
+        subs.push(
+            cx.subscribe(&cb_popover_search, |_this, _, _: &TextInputEvent, cx| {
+                cx.notify();
+            }),
+        );
+        subs.push(
+            cx.subscribe(&select_search, |_this, _, _: &TextInputEvent, cx| {
+                cx.notify();
+            }),
+        );
+        subs.push(
+            cx.subscribe(&tree_select_search, |_this, _, _: &TextInputEvent, cx| {
+                cx.notify();
+            }),
+        );
+        subs.push(
+            cx.subscribe(&spin_box_entity, |this, _, ev: &SpinBoxEvent, cx| {
+                let (SpinBoxEvent::Changed(v) | SpinBoxEvent::Submitted(v)) = ev;
+                this.double_val = *v;
+                cx.notify();
+            }),
+        );
+        subs.push(
+            cx.subscribe(&spin_int_entity, |this, _, ev: &SpinBoxEvent, cx| {
+                let (SpinBoxEvent::Changed(v) | SpinBoxEvent::Submitted(v)) = ev;
+                this.spin_val = v.round() as i64;
+                cx.notify();
+            }),
+        );
 
         // MultiSelect inline search opens popup cleanly on focus or typing
         let ms_fh = ms_search_input.focus_handle(cx);
@@ -324,23 +336,26 @@ pub fn build_card(t: FluentTheme) -> Div {
         ));
 
         // Hex color sync
-        subs.push(cx.subscribe(&hex_input, |this, _, ev: &TextInputEvent, cx| {
-            let (TextInputEvent::Changed(s) | TextInputEvent::Submit(s)) = ev;
-            this.picker_color = parse_hex_color(s, this.picker_color);
-            cx.notify();
-        }));
+        subs.push(
+            cx.subscribe(&hex_input, |this, _, ev: &TextInputEvent, cx| {
+                let (TextInputEvent::Changed(s) | TextInputEvent::Submit(s)) = ev;
+                this.picker_color = parse_hex_color(s, this.picker_color);
+                cx.notify();
+            }),
+        );
 
         // Chat submit
-        subs.push(cx.subscribe(&chat_input, |this, _, ev: &TextInputEvent, cx| {
-            if let TextInputEvent::Submit(_) = ev {
-                this.send_chat_message(cx);
-            }
-        }));
+        subs.push(
+            cx.subscribe(&chat_input, |this, _, ev: &TextInputEvent, cx| {
+                if let TextInputEvent::Submit(_) = ev {
+                    this.send_chat_message(cx);
+                }
+            }),
+        );
 
         // DataTable events -> auto-closing toasts!
-        subs.push(cx.subscribe(
-            &data_table,
-            |this, _, ev: &DataTableEvent, cx| match ev {
+        subs.push(
+            cx.subscribe(&data_table, |this, _, ev: &DataTableEvent, cx| match ev {
                 DataTableEvent::CellEdited {
                     row_id,
                     col_id,
@@ -380,8 +395,8 @@ pub fn build_card(t: FluentTheme) -> Div {
                     );
                 }
                 DataTableEvent::SelectionChanged(_) => {}
-            },
-        ));
+            }),
+        );
 
         let avatar_photo = load_jpeg(include_bytes!("../../assets/images/avatar.jpg"));
         let gallery_items = vec![
@@ -780,16 +795,18 @@ pub fn build_card(t: FluentTheme) -> Div {
         };
 
         // Background ticker for playing media player
-        cx.spawn(async move |this, cx| loop {
-            cx.background_executor().timer(Duration::from_secs(1)).await;
-            let ok = this.update(cx, |app, cx| {
-                if app.playing {
-                    app.position_secs = (app.position_secs + 1) % 214;
-                    cx.notify();
+        cx.spawn(async move |this, cx| {
+            loop {
+                cx.background_executor().timer(Duration::from_secs(1)).await;
+                let ok = this.update(cx, |app, cx| {
+                    if app.playing {
+                        app.position_secs = (app.position_secs + 1) % 214;
+                        cx.notify();
+                    }
+                });
+                if ok.is_err() {
+                    break;
                 }
-            });
-            if ok.is_err() {
-                break;
             }
         })
         .detach();

@@ -185,31 +185,27 @@ pub fn image_lightbox(
             },
         ));
 
-    div()
-        .absolute()
-        .inset_0()
-        .occlude()
-        .child(
-            div()
-                .id(SharedString::from(format!("{id_prefix}-lb-backdrop")))
-                .size_full()
-                .occlude()
-                .bg(rgba(0x000000cc))
-                .p(px(24.0))
-                .flex()
-                .items_center()
-                .justify_center()
-                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-                .on_mouse_down(MouseButton::Right, |_, _, cx| cx.stop_propagation())
-                .on_mouse_up(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-                .on_mouse_move(|_, _, cx| cx.stop_propagation())
-                .on_scroll(|_, _, cx| cx.stop_propagation())
-                .child(fluent_slide_in_y(
-                    t.motion,
-                    SharedString::from(format!("{id_prefix}-lb-enter")),
-                    12.0,
-                    165.0,
-                    lb_card,
-                )),
-        )
+    div().absolute().inset_0().occlude().child(
+        div()
+            .id(SharedString::from(format!("{id_prefix}-lb-backdrop")))
+            .size_full()
+            .occlude()
+            .bg(rgba(0x000000cc))
+            .p(px(24.0))
+            .flex()
+            .items_center()
+            .justify_center()
+            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+            .on_mouse_down(MouseButton::Right, |_, _, cx| cx.stop_propagation())
+            .on_mouse_up(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+            .on_mouse_move(|_, _, cx| cx.stop_propagation())
+            .on_scroll(|_, _, cx| cx.stop_propagation())
+            .child(fluent_slide_in_y(
+                t.motion,
+                SharedString::from(format!("{id_prefix}-lb-enter")),
+                12.0,
+                165.0,
+                lb_card,
+            )),
+    )
 }

@@ -247,9 +247,8 @@ impl Render for SmokeView {
                 .child(navigation_submenu_popup(
                     t,
                     "nsp",
-                    &NavigationItem::new("grp", "Group", "grid").children(vec![
-                        NavigationItem::new("child-1", "Child 1", "file"),
-                    ]),
+                    &NavigationItem::new("grp", "Group", "grid")
+                        .children(vec![NavigationItem::new("child-1", "Child 1", "file")]),
                     "child-1",
                     |_, _, _| {},
                 ))
@@ -701,7 +700,12 @@ impl Render for SmokeView {
                 .child(self.code_view.clone())
                 .child(self.data_table.clone())
                 // Layout primitives + Splitter
-                .child(Center::new().h(px(40.0)).child(div().child("Centered")).build())
+                .child(
+                    Center::new()
+                        .h(px(40.0))
+                        .child(div().child("Centered"))
+                        .build(),
+                )
                 .child(
                     flex_layout()
                         .direction(FlexDir::Row)
@@ -745,17 +749,19 @@ impl Render for SmokeView {
                 // Combobox family (Pill, PillsInput, Select, Autocomplete, MultiSelect, TagsInput, Cascader, TreeSelect)
                 .child(pill_group(
                     4.0,
-                    vec![fluent_pill(
-                        t,
-                        SharedString::from(format!("pl-{sid}")),
-                        "Rust",
-                        PillSize::Sm,
-                        PillVariant::Subtle,
-                        false,
-                        true,
-                        Some(Box::new(|_, _, _| {})),
-                    )
-                    .into_any_element()],
+                    vec![
+                        fluent_pill(
+                            t,
+                            SharedString::from(format!("pl-{sid}")),
+                            "Rust",
+                            PillSize::Sm,
+                            PillVariant::Subtle,
+                            false,
+                            true,
+                            Some(Box::new(|_, _, _| {})),
+                        )
+                        .into_any_element(),
+                    ],
                 ))
                 .child(pills_input(
                     t,
@@ -933,7 +939,11 @@ fn helpers_and_lucide_assets_work() {
     assert_eq!(mgr.items().len(), 1);
     assert!(mgr.has_active_timers());
     assert!(mgr.items()[0].show_progress);
-    assert!(mgr.items()[0].remaining_fraction(std::time::Instant::now()).is_some());
+    assert!(
+        mgr.items()[0]
+            .remaining_fraction(std::time::Instant::now())
+            .is_some()
+    );
     mgr.dismiss(id);
     assert!(mgr.items().is_empty());
 
@@ -1016,16 +1026,46 @@ fn helpers_and_lucide_assets_work() {
     let t_scroll = FluentTheme::dark();
     assert!(t_scroll.scroll.resolved_smooth(None));
     assert!(!t_scroll.scroll.resolved_smooth(Some(false)));
-    assert!(!t_scroll.with_smooth_scroll(false).scroll.resolved_smooth(None));
-    assert!(t_scroll.with_smooth_scroll(false).scroll.resolved_smooth(Some(true)));
-    assert!(!t_scroll.with_scroll_mode(SmoothMode::NoSmooth).scroll.resolved_smooth(Some(true)));
+    assert!(
+        !t_scroll
+            .with_smooth_scroll(false)
+            .scroll
+            .resolved_smooth(None)
+    );
+    assert!(
+        t_scroll
+            .with_smooth_scroll(false)
+            .scroll
+            .resolved_smooth(Some(true))
+    );
+    assert!(
+        !t_scroll
+            .with_scroll_mode(SmoothMode::NoSmooth)
+            .scroll
+            .resolved_smooth(Some(true))
+    );
 
     // TeachingTip tail <-> popover placement pairing
-    assert_eq!(TeachingTipTailPosition::Top.recommended_placement(), PopoverPlacement::Bottom);
-    assert_eq!(TeachingTipTailPosition::Bottom.recommended_placement(), PopoverPlacement::Top);
-    assert_eq!(TeachingTipTailPosition::Left.recommended_placement(), PopoverPlacement::Right);
-    assert_eq!(TeachingTipTailPosition::Right.recommended_placement(), PopoverPlacement::Left);
-    assert_eq!(TeachingTipTailPosition::None.recommended_placement(), PopoverPlacement::BottomStart);
+    assert_eq!(
+        TeachingTipTailPosition::Top.recommended_placement(),
+        PopoverPlacement::Bottom
+    );
+    assert_eq!(
+        TeachingTipTailPosition::Bottom.recommended_placement(),
+        PopoverPlacement::Top
+    );
+    assert_eq!(
+        TeachingTipTailPosition::Left.recommended_placement(),
+        PopoverPlacement::Right
+    );
+    assert_eq!(
+        TeachingTipTailPosition::Right.recommended_placement(),
+        PopoverPlacement::Left
+    );
+    assert_eq!(
+        TeachingTipTailPosition::None.recommended_placement(),
+        PopoverPlacement::BottomStart
+    );
 
     // TooltipConfig defaults to component-anchored (`follow_cursor == false`)
     let tip_cfg = TooltipConfig::new("Copy").position(ToolTipPosition::Bottom);
@@ -1042,7 +1082,10 @@ fn helpers_and_lucide_assets_work() {
     assert_eq!(version(), VERSION);
     let vinfo = version_info();
     assert_eq!(vinfo.as_str(), VERSION);
-    assert_eq!(format!("{}.{}.{}", vinfo.major, vinfo.minor, vinfo.patch), "0.1.0");
+    assert_eq!(
+        format!("{}.{}.{}", vinfo.major, vinfo.minor, vinfo.patch),
+        "0.1.0"
+    );
 
     // WindowBackdrop mapping & translucent chrome/canvas surface blending
     for mat in WindowBackdrop::ALL {
@@ -1061,15 +1104,30 @@ fn helpers_and_lucide_assets_work() {
     let anchors = PopupAnchorRegistry::new();
     anchors.record(
         "combo",
-        gpui::Bounds::new(gpui::point(px(0.0), px(0.0)), gpui::size(px(280.0), px(32.0))),
+        gpui::Bounds::new(
+            gpui::point(px(0.0), px(0.0)),
+            gpui::size(px(280.0), px(32.0)),
+        ),
     );
     anchors.record(
         "wide-panel",
-        gpui::Bounds::new(gpui::point(px(0.0), px(0.0)), gpui::size(px(520.0), px(80.0))),
+        gpui::Bounds::new(
+            gpui::point(px(0.0), px(0.0)),
+            gpui::size(px(520.0), px(80.0)),
+        ),
     );
-    assert_eq!(PopoverWidth::Target.resolve(&anchors, "combo", 200.0), (280.0, false));
-    assert_eq!(PopoverWidth::Auto.resolve(&anchors, "combo", 200.0), (200.0, true));
-    assert_eq!(PopoverWidth::Px(440.0).resolve(&anchors, "combo", 200.0), (440.0, false));
+    assert_eq!(
+        PopoverWidth::Target.resolve(&anchors, "combo", 200.0),
+        (280.0, false)
+    );
+    assert_eq!(
+        PopoverWidth::Auto.resolve(&anchors, "combo", 200.0),
+        (200.0, true)
+    );
+    assert_eq!(
+        PopoverWidth::Px(440.0).resolve(&anchors, "combo", 200.0),
+        (440.0, false)
+    );
     assert_eq!(
         PopoverWidth::match_anchor("wide-panel", 300.0).resolve(&anchors, "combo", 200.0),
         (520.0, false)
@@ -1083,7 +1141,11 @@ fn helpers_and_lucide_assets_work() {
         )),
         None,
     );
-    assert!(opts.titlebar.as_ref().is_some_and(|tb| tb.appears_transparent));
+    assert!(
+        opts.titlebar
+            .as_ref()
+            .is_some_and(|tb| tb.appears_transparent)
+    );
 
     let assets = FluentAssets;
     for icon in [

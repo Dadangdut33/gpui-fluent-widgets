@@ -72,5 +72,10 @@ pub fn audio_waveform_interactive(
             .absolute()
             .inset_0(),
         )
-        .child(audio_waveform_widget(t, amplitudes, progress_0_1, height_px))
+        .child(audio_waveform_widget(
+            t,
+            amplitudes,
+            progress_0_1,
+            height_px,
+        ))
 }

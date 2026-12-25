@@ -32,11 +32,31 @@ pub(crate) fn render_pivot_page(app: &DemoApp, t: FluentTheme, cx: &mut Context<
 ];
 
 pivot_bar(t, "section-pivot", &items, "{}", on_select)"#,
-        if app.pivot_show_icons { ".with_icon(\"code\")" } else { "" },
-        if app.pivot_show_badges { ".with_badge(\"2\")" } else { "" },
-        if app.pivot_show_icons { ".with_icon(\"sliders\")" } else { "" },
-        if app.pivot_show_badges { ".with_badge(\"6\")" } else { "" },
-        if app.pivot_show_icons { ".with_icon(\"palette\")" } else { "" },
+        if app.pivot_show_icons {
+            ".with_icon(\"code\")"
+        } else {
+            ""
+        },
+        if app.pivot_show_badges {
+            ".with_badge(\"2\")"
+        } else {
+            ""
+        },
+        if app.pivot_show_icons {
+            ".with_icon(\"sliders\")"
+        } else {
+            ""
+        },
+        if app.pivot_show_badges {
+            ".with_badge(\"6\")"
+        } else {
+            ""
+        },
+        if app.pivot_show_icons {
+            ".with_icon(\"palette\")"
+        } else {
+            ""
+        },
         app.pivot_disable_last,
         app.pivot_active_id,
     );
@@ -59,10 +79,18 @@ pivot_bar(
 )"#;
 
     let panel_copy = match app.pivot_active_id.as_str() {
-        "params" => "Parameters panel — notice how the bottom accent underline glides smoothly and morphs its width to fit each tab using `t.motion.spring`.",
-        "styling" => "Styling & Tokens panel — this exact `pivot_bar` component powers the underlined `Rust Code | Parameters | Styling & Tokens` tabs across every page in this docs app.",
-        "changelog" => "Changelog panel — toggle `disable_last` in Properties to test disabled tab styling.",
-        _ => "Rust Code panel — click across tabs to watch the Fluent spring-animated bottom underline slide seamlessly between items.",
+        "params" => {
+            "Parameters panel — notice how the bottom accent underline glides smoothly and morphs its width to fit each tab using `t.motion.spring`."
+        }
+        "styling" => {
+            "Styling & Tokens panel — this exact `pivot_bar` component powers the underlined `Rust Code | Parameters | Styling & Tokens` tabs across every page in this docs app."
+        }
+        "changelog" => {
+            "Changelog panel — toggle `disable_last` in Properties to test disabled tab styling."
+        }
+        _ => {
+            "Rust Code panel — click across tabs to watch the Fluent spring-animated bottom underline slide seamlessly between items."
+        }
     };
 
     let preview = div()

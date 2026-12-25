@@ -54,7 +54,12 @@ stack()
             param_segment(
                 t,
                 "stk-aln",
-                &[("str", "Stretch"), ("start", "Start"), ("ctr", "Center"), ("end", "End")],
+                &[
+                    ("str", "Stretch"),
+                    ("start", "Start"),
+                    ("ctr", "Center"),
+                    ("end", "End"),
+                ],
                 match app.stack_align {
                     LayoutAlign::Start => "start",
                     LayoutAlign::Center => "ctr",
@@ -79,7 +84,12 @@ stack()
             param_segment(
                 t,
                 "stk-just",
-                &[("start", "Start"), ("ctr", "Center"), ("btw", "Between"), ("end", "End")],
+                &[
+                    ("start", "Start"),
+                    ("ctr", "Center"),
+                    ("btw", "Between"),
+                    ("end", "End"),
+                ],
                 match app.stack_justify {
                     LayoutJustify::Center => "ctr",
                     LayoutJustify::SpaceBetween => "btw",
@@ -104,7 +114,13 @@ stack()
             param_segment(
                 t,
                 "stk-gap",
-                &[("xs", "XS"), ("sm", "SM"), ("md", "MD"), ("lg", "LG"), ("xl", "XL")],
+                &[
+                    ("xs", "XS"),
+                    ("sm", "SM"),
+                    ("md", "MD"),
+                    ("lg", "LG"),
+                    ("xl", "XL"),
+                ],
                 match app.stack_gap {
                     SpacingSize::Xs => "xs",
                     SpacingSize::Sm => "sm",

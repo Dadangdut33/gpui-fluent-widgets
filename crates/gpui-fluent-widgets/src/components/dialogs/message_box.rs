@@ -37,16 +37,12 @@ pub fn mask_dialog_base(t: FluentTheme, card: impl IntoElement) -> Div {
         .on_mouse_move(|_, _, cx| cx.stop_propagation())
         .on_scroll(|_, _, cx| cx.stop_propagation())
         .child(animated_card);
-    div()
-        .absolute()
-        .inset_0()
-        .occlude()
-        .child(fluent_fade_in(
-            t.motion,
-            "fluent-modal-mask-enter",
-            140.0,
-            div().size_full().child(backdrop),
-        ))
+    div().absolute().inset_0().occlude().child(fluent_fade_in(
+        t.motion,
+        "fluent-modal-mask-enter",
+        140.0,
+        div().size_full().child(backdrop),
+    ))
 }
 
 /// Deferred top-priority (`priority = 100`) modal overlay wrapper around [`mask_dialog_base`].

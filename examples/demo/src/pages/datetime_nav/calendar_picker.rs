@@ -64,7 +64,11 @@ calendar_drilldown_view(
             param_segment(
                 t,
                 "cal-fmt",
-                &[("ymd", "YYYY-MM-DD"), ("mdy", "MM/DD/YYYY"), ("dmy", "DD/MM/YYYY")],
+                &[
+                    ("ymd", "YYYY-MM-DD"),
+                    ("mdy", "MM/DD/YYYY"),
+                    ("dmy", "DD/MM/YYYY"),
+                ],
                 match app.date_fmt {
                     DateFormat::Mdy => "mdy",
                     DateFormat::Dmy => "dmy",

@@ -124,9 +124,7 @@ impl FluentDataTable {
                             let na = parse_numeric(va);
                             let nb = parse_numeric(vb);
                             match (na, nb) {
-                                (Some(x), Some(y)) => {
-                                    x.partial_cmp(&y).unwrap_or(Ordering::Equal)
-                                }
+                                (Some(x), Some(y)) => x.partial_cmp(&y).unwrap_or(Ordering::Equal),
                                 _ => {
                                     let la = self.row_cells_lower[a]
                                         .get(ci)
@@ -165,7 +163,11 @@ impl FluentDataTable {
         idxs
     }
 
-    pub(super) fn compute_aggregation(&self, col_idx: usize, row_indices: &[usize]) -> Option<String> {
+    pub(super) fn compute_aggregation(
+        &self,
+        col_idx: usize,
+        row_indices: &[usize],
+    ) -> Option<String> {
         let col = self.columns.get(col_idx)?;
         let agg = col.aggregation?;
         if agg == DataAggregation::Count {
@@ -173,7 +175,12 @@ impl FluentDataTable {
         }
         let nums: Vec<f64> = row_indices
             .iter()
-            .filter_map(|&ri| self.rows[ri].cells.get(col_idx).and_then(|s| parse_numeric(s)))
+            .filter_map(|&ri| {
+                self.rows[ri]
+                    .cells
+                    .get(col_idx)
+                    .and_then(|s| parse_numeric(s))
+            })
             .collect();
         if nums.is_empty() {
             return Some("—".into());
@@ -212,9 +219,10 @@ impl FluentDataTable {
                 groups.entry(key).or_default().push(ri);
             }
             // Pick first numeric/currency column for group subtotal badge if available
-            let sum_col = self.columns.iter().position(|c| {
-                matches!(c.kind, DataColumnKind::Currency | DataColumnKind::Number)
-            });
+            let sum_col = self
+                .columns
+                .iter()
+                .position(|c| matches!(c.kind, DataColumnKind::Currency | DataColumnKind::Number));
             let mut out = Vec::new();
             for (gkey, rlist) in groups {
                 let collapsed = self.collapsed_groups.contains(&gkey);

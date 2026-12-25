@@ -88,10 +88,24 @@ group_layout()
                 qt_equiv: "AvatarWidget",
                 summary: "Automatically formats initials or displays raster images smoothly.",
                 props: &[
-                    PropDoc::new("size_px", "f32", "44.0", "Diameter / width & height in pixels."),
-                    PropDoc::new("image", "Option<Arc<Image>>", "None", "Optional avatar photo with initials fallback."),
+                    PropDoc::new(
+                        "size_px",
+                        "f32",
+                        "44.0",
+                        "Diameter / width & height in pixels.",
+                    ),
+                    PropDoc::new(
+                        "image",
+                        "Option<Arc<Image>>",
+                        "None",
+                        "Optional avatar photo with initials fallback.",
+                    ),
                 ],
-                style_tokens: &[StyleTokenDoc::color("t.accent", t.accent, "Initials backdrop tint")],
+                style_tokens: &[StyleTokenDoc::color(
+                    "t.accent",
+                    t.accent,
+                    "Initials backdrop tint",
+                )],
                 style_notes: &["Pass `Arc<gpui::Image>` for zero-copy re-renders."],
                 code,
                 typical_code,

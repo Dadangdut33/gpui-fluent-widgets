@@ -122,25 +122,27 @@ impl DemoApp {
             self.progress_val = 0.0;
         }
         cx.notify();
-        cx.spawn(async move |this, cx| loop {
-            cx.background_executor()
-                .timer(Duration::from_millis(80))
-                .await;
-            let keep = this
-                .update(cx, |app, cx| {
-                    if !app.det_running {
-                        return false;
-                    }
-                    app.progress_val = (app.progress_val + 0.025).min(1.0);
-                    if app.progress_val >= 1.0 {
-                        app.det_running = false;
-                    }
-                    cx.notify();
-                    app.det_running
-                })
-                .unwrap_or(false);
-            if !keep {
-                break;
+        cx.spawn(async move |this, cx| {
+            loop {
+                cx.background_executor()
+                    .timer(Duration::from_millis(80))
+                    .await;
+                let keep = this
+                    .update(cx, |app, cx| {
+                        if !app.det_running {
+                            return false;
+                        }
+                        app.progress_val = (app.progress_val + 0.025).min(1.0);
+                        if app.progress_val >= 1.0 {
+                            app.det_running = false;
+                        }
+                        cx.notify();
+                        app.det_running
+                    })
+                    .unwrap_or(false);
+                if !keep {
+                    break;
+                }
             }
         })
         .detach();
@@ -153,28 +155,30 @@ impl DemoApp {
         self.btn_running = true;
         self.btn_progress = 0.0;
         cx.notify();
-        cx.spawn(async move |this, cx| loop {
-            cx.background_executor()
-                .timer(Duration::from_millis(65))
-                .await;
-            let keep = this
-                .update(cx, |app, cx| {
-                    app.btn_progress = (app.btn_progress + 0.08).min(1.0);
-                    if app.btn_progress >= 1.0 {
-                        app.btn_running = false;
-                        app.push_toast(
-                            InfoBarSeverity::Success,
-                            "Upload complete",
-                            "Artifact bundle finished uploading.",
-                            cx,
-                        );
-                    }
-                    cx.notify();
-                    app.btn_running
-                })
-                .unwrap_or(false);
-            if !keep {
-                break;
+        cx.spawn(async move |this, cx| {
+            loop {
+                cx.background_executor()
+                    .timer(Duration::from_millis(65))
+                    .await;
+                let keep = this
+                    .update(cx, |app, cx| {
+                        app.btn_progress = (app.btn_progress + 0.08).min(1.0);
+                        if app.btn_progress >= 1.0 {
+                            app.btn_running = false;
+                            app.push_toast(
+                                InfoBarSeverity::Success,
+                                "Upload complete",
+                                "Artifact bundle finished uploading.",
+                                cx,
+                            );
+                        }
+                        cx.notify();
+                        app.btn_running
+                    })
+                    .unwrap_or(false);
+                if !keep {
+                    break;
+                }
             }
         })
         .detach();

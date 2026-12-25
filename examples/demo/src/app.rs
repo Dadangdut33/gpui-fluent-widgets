@@ -300,9 +300,7 @@ impl DemoApp {
         };
         let mut t = FluentTheme::from_skin(resolved_skin.skin())
             .with_backdrop(self.window_backdrop)
-            .with_motion(
-                FluentMotion::from_preset(self.motion_preset).with_max_fps(self.max_fps),
-            )
+            .with_motion(FluentMotion::from_preset(self.motion_preset).with_max_fps(self.max_fps))
             .with_scroll(FluentScrollConfig {
                 smooth: self.smooth_scroll_enabled,
                 mode: self.smooth_scroll_mode,

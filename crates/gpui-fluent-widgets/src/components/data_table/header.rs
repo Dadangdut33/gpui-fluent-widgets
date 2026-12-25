@@ -54,21 +54,22 @@ impl FluentDataTable {
                     .items_center()
                     .justify_center()
                     .when(self.selection_mode == DataSelectionMode::Multiple, |d| {
-                        d.cursor_pointer().on_click(cx.listener(move |this, _, _, cx| {
-                            if all_selected {
-                                for &ri in filtered_for_all.iter() {
-                                    this.selected_ids.remove(&this.rows[ri].id);
-                                }
-                            } else {
-                                for &ri in filtered_for_all.iter() {
-                                    if !this.rows[ri].disabled {
-                                        this.selected_ids.insert(this.rows[ri].id.clone());
+                        d.cursor_pointer()
+                            .on_click(cx.listener(move |this, _, _, cx| {
+                                if all_selected {
+                                    for &ri in filtered_for_all.iter() {
+                                        this.selected_ids.remove(&this.rows[ri].id);
+                                    }
+                                } else {
+                                    for &ri in filtered_for_all.iter() {
+                                        if !this.rows[ri].disabled {
+                                            this.selected_ids.insert(this.rows[ri].id.clone());
+                                        }
                                     }
                                 }
-                            }
-                            cx.emit(DataTableEvent::SelectionChanged(this.selected_ids()));
-                            cx.notify();
-                        }))
+                                cx.emit(DataTableEvent::SelectionChanged(this.selected_ids()));
+                                cx.notify();
+                            }))
                     })
                     .when(self.selection_mode == DataSelectionMode::Multiple, |d| {
                         d.child(

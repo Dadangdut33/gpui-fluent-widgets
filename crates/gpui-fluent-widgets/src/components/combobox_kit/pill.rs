@@ -176,7 +176,9 @@ pub fn pills_input(
         .items_center()
         .gap(px(6.0))
         .when(cfg.disabled, |d| d.opacity(0.55))
-        .when_some(left_section, |d, el| d.child(div().flex_shrink_0().child(el)));
+        .when_some(left_section, |d, el| {
+            d.child(div().flex_shrink_0().child(el))
+        });
 
     let mut inner = div()
         .flex_1()
@@ -193,7 +195,9 @@ pub fn pills_input(
 
     shell = shell.child(inner);
 
-    if cfg.clearable && cfg.has_value && !cfg.disabled
+    if cfg.clearable
+        && cfg.has_value
+        && !cfg.disabled
         && let Some(clear_cb) = on_clear
     {
         shell = shell.child(

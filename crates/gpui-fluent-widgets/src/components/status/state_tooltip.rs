@@ -106,11 +106,7 @@ pub fn state_tool_tip_with_progress(
     };
 
     let bottom_progress: AnyElement = if completed {
-        div()
-            .w_full()
-            .h(px(3.0))
-            .bg(t.success)
-            .into_any_element()
+        div().w_full().h(px(3.0)).bg(t.success).into_any_element()
     } else if let Some(frac) = clamped_pct {
         div()
             .w_full()

@@ -1,7 +1,7 @@
 use super::{demo_combobox_options, demo_plain_combobox_options};
 use crate::doc_kit::{
-    ComponentDoc, PropDoc, StyleTokenDoc, doc_page_header, doc_section, param_block,
-    param_segment, variant_section,
+    ComponentDoc, PropDoc, StyleTokenDoc, doc_page_header, doc_section, param_block, param_segment,
+    variant_section,
 };
 use crate::{ActivePopover, DemoApp};
 use gpui::*;
@@ -77,7 +77,11 @@ popover_anchor(
         .rounded(px(5.0))
         .bg(t.bg_input)
         .border_1()
-        .border_color(if open_plain { t.accent } else { t.border_control })
+        .border_color(if open_plain {
+            t.accent
+        } else {
+            t.border_control
+        })
         .flex()
         .items_center()
         .justify_between()
@@ -105,7 +109,11 @@ popover_anchor(
         .rounded(px(5.0))
         .bg(t.bg_input)
         .border_1()
-        .border_color(if open_rich { t.accent } else { t.border_control })
+        .border_color(if open_rich {
+            t.accent
+        } else {
+            t.border_control
+        })
         .flex()
         .items_center()
         .justify_between()
@@ -133,93 +141,94 @@ popover_anchor(
         )
         .child(combobox_chevron(t, open_rich));
 
-    let preview = div()
-        .w_full()
-        .flex()
-        .flex_col()
-        .gap(px(12.0))
-        .child(variant_section(
-            t,
-            "Plain Combobox",
-            "Clean text-only options without icons or subtitles",
-            div()
-                .flex()
-                .flex_col()
-                .gap(px(10.0))
-                .child(popover_anchor(
+    let preview =
+        div()
+            .w_full()
+            .flex()
+            .flex_col()
+            .gap(px(12.0))
+            .child(variant_section(
+                t,
+                "Plain Combobox",
+                "Clean text-only options without icons or subtitles",
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(px(10.0))
+                    .child(popover_anchor(
+                        &app.popups.anchors,
+                        ActivePopover::ComboboxPrimitive.anchor_key(),
+                        plain_trigger,
+                    ))
+                    .child(
+                        group_layout()
+                            .gap(SpacingSize::Sm)
+                            .child(push_button(
+                                t,
+                                "cb-prev",
+                                "Move Prev",
+                                ButtonVariant::Standard,
+                                cx.listener(|this, _, _, cx| {
+                                    this.cb_state.move_prev(demo_plain_combobox_options().len());
+                                    cx.notify();
+                                }),
+                            ))
+                            .child(push_button(
+                                t,
+                                "cb-next",
+                                "Move Next",
+                                ButtonVariant::Standard,
+                                cx.listener(|this, _, _, cx| {
+                                    this.cb_state.move_next(demo_plain_combobox_options().len());
+                                    cx.notify();
+                                }),
+                            ))
+                            .child(badge(
+                                t.bg_control,
+                                t.text_secondary,
+                                format!("active_index: {:?}", app.cb_state.active_index),
+                            ))
+                            .build(),
+                    ),
+            ))
+            .child(variant_section(
+                t,
+                "Combobox with Icons & Groups",
+                "Optional leading icons, descriptions, header, and footer",
+                popover_anchor(
                     &app.popups.anchors,
-                    ActivePopover::ComboboxPrimitive.anchor_key(),
-                    plain_trigger,
-                ))
-                .child(
-                    group_layout()
-                        .gap(SpacingSize::Sm)
-                        .child(push_button(
-                            t,
-                            "cb-prev",
-                            "Move Prev",
-                            ButtonVariant::Standard,
-                            cx.listener(|this, _, _, cx| {
-                                this.cb_state.move_prev(demo_plain_combobox_options().len());
-                                cx.notify();
-                            }),
-                        ))
-                        .child(push_button(
-                            t,
-                            "cb-next",
-                            "Move Next",
-                            ButtonVariant::Standard,
-                            cx.listener(|this, _, _, cx| {
-                                this.cb_state.move_next(demo_plain_combobox_options().len());
-                                cx.notify();
-                            }),
-                        ))
-                        .child(badge(
-                            t.bg_control,
-                            t.text_secondary,
-                            format!("active_index: {:?}", app.cb_state.active_index),
-                        ))
-                        .build(),
+                    ActivePopover::ComboboxRich.anchor_key(),
+                    rich_trigger,
                 ),
-        ))
-        .child(variant_section(
-            t,
-            "Combobox with Icons & Groups",
-            "Optional leading icons, descriptions, header, and footer",
-            popover_anchor(
+            ))
+            .child(popover_anchor(
                 &app.popups.anchors,
-                ActivePopover::ComboboxRich.anchor_key(),
-                rich_trigger,
-            ),
-        ))
-        .child(popover_anchor(
-            &app.popups.anchors,
-            "cb-ref-width-box",
-            div()
-                .w_full()
-                .px(px(12.0))
-                .py(px(8.0))
-                .rounded(px(6.0))
-                .bg(rgba_with_alpha(t.accent, if t.is_dark { 0.10 } else { 0.07 }))
-                .border_1()
-                .border_color(rgba_with_alpha(t.accent, 0.35))
-                .flex()
-                .items_center()
-                .justify_between()
-                .child(
-                    div()
-                        .text_size(px(11.0))
-                        .font_weight(FontWeight::MEDIUM)
-                        .text_color(t.text_primary)
-                        .child("Reference Container (`cb-ref-width-box`)"),
-                )
-                .child(
-                    div()
-                        .text_size(px(10.5))
-                        .text_color(t.accent)
-                        .child("Select \"Ref Box\" in popover_width to match this container's width"),
-                ),
-        ));
+                "cb-ref-width-box",
+                div()
+                    .w_full()
+                    .px(px(12.0))
+                    .py(px(8.0))
+                    .rounded(px(6.0))
+                    .bg(rgba_with_alpha(
+                        t.accent,
+                        if t.is_dark { 0.10 } else { 0.07 },
+                    ))
+                    .border_1()
+                    .border_color(rgba_with_alpha(t.accent, 0.35))
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .child(
+                        div()
+                            .text_size(px(11.0))
+                            .font_weight(FontWeight::MEDIUM)
+                            .text_color(t.text_primary)
+                            .child("Reference Container (`cb-ref-width-box`)"),
+                    )
+                    .child(div().text_size(px(10.5)).text_color(t.accent).child(
+                        "Select \"Ref Box\" in popover_width to match this container's width",
+                    )),
+            ));
 
     let width_mode_id = match &app.cb_popover_width {
         PopoverWidth::Auto => "auto",

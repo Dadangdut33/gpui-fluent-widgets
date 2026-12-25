@@ -126,12 +126,33 @@ scrollable_virtualized_list(t, "files", items, &self.vlist_handle, 260.0, self.s
                 qt_equiv: "ListView / ListWidget",
                 summary: "Only lays out rows intersecting the viewport for lag-free scrolling.",
                 props: &[
-                    PropDoc::new("items", "Arc<[ListItem]>", "—", "Shared slice of items with icon, label, and subtitle."),
-                    PropDoc::new("handle", "&UniformListScrollHandle", "—", "Scroll state handle."),
-                    PropDoc::new("height_px", "f32", "220.0", "Viewport height of the virtualized list."),
+                    PropDoc::new(
+                        "items",
+                        "Arc<[ListItem]>",
+                        "—",
+                        "Shared slice of items with icon, label, and subtitle.",
+                    ),
+                    PropDoc::new(
+                        "handle",
+                        "&UniformListScrollHandle",
+                        "—",
+                        "Scroll state handle.",
+                    ),
+                    PropDoc::new(
+                        "height_px",
+                        "f32",
+                        "220.0",
+                        "Viewport height of the virtualized list.",
+                    ),
                 ],
-                style_tokens: &[StyleTokenDoc::color("t.accent", t.accent, "Selected row indicator")],
-                style_notes: &["Pass `Arc<[ListItem]>` so re-renders clone only a reference count."],
+                style_tokens: &[StyleTokenDoc::color(
+                    "t.accent",
+                    t.accent,
+                    "Selected row indicator",
+                )],
+                style_notes: &[
+                    "Pass `Arc<[ListItem]>` so re-renders clone only a reference count.",
+                ],
                 code,
                 typical_code,
             },

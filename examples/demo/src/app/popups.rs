@@ -65,7 +65,8 @@ impl DemoApp {
             transparent_padding_px: 12.0,
             motion: t.motion,
         };
-        let resolve_w = |policy: &PopoverWidth| policy.resolve(&self.popups.anchors, key, trigger_w);
+        let resolve_w =
+            |policy: &PopoverWidth| policy.resolve(&self.popups.anchors, key, trigger_w);
 
         let (opts, init_focus) = match kind {
             ActivePopover::RoundMenu | ActivePopover::SplitBtnMenu => {
@@ -86,7 +87,12 @@ impl DemoApp {
             ActivePopover::Calendar => (base(284.0, 310.0, true, true), None),
             ActivePopover::PickerPanel => (base(290.0, 260.0, true, true), None),
             ActivePopover::TimePickerPanel => (
-                base(if self.use_am_pm { 316.0 } else { 226.0 }, 240.0, true, true),
+                base(
+                    if self.use_am_pm { 316.0 } else { 226.0 },
+                    240.0,
+                    true,
+                    true,
+                ),
                 None,
             ),
             ActivePopover::ColorDialog => (base(286.0, 320.0, true, true), None),

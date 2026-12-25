@@ -58,7 +58,11 @@ div()
                 .flex()
                 .items_center()
                 .child(demo_box(t, "Left"))
-                .child(space_w(app.space_w_size).h(px(28.0)).bg(rgba_with_alpha(t.warning, 0.25)))
+                .child(
+                    space_w(app.space_w_size)
+                        .h(px(28.0))
+                        .bg(rgba_with_alpha(t.warning, 0.25)),
+                )
                 .child(demo_box(t, "Right (separated by Space w)")),
         );
 
@@ -73,7 +77,13 @@ div()
             param_segment(
                 t,
                 "sp-h",
-                &[("xs", "XS"), ("sm", "SM"), ("md", "MD"), ("lg", "LG"), ("xl", "XL")],
+                &[
+                    ("xs", "XS"),
+                    ("sm", "SM"),
+                    ("md", "MD"),
+                    ("lg", "LG"),
+                    ("xl", "XL"),
+                ],
                 match app.space_h_size {
                     SpacingSize::Xs => "xs",
                     SpacingSize::Sm => "sm",
@@ -100,7 +110,13 @@ div()
             param_segment(
                 t,
                 "sp-w",
-                &[("xs", "XS"), ("sm", "SM"), ("md", "MD"), ("lg", "LG"), ("xl", "XL")],
+                &[
+                    ("xs", "XS"),
+                    ("sm", "SM"),
+                    ("md", "MD"),
+                    ("lg", "LG"),
+                    ("xl", "XL"),
+                ],
                 match app.space_w_size {
                     SpacingSize::Xs => "xs",
                     SpacingSize::Sm => "sm",

@@ -152,18 +152,18 @@ impl FluentCodeView {
             },
             move |bounds,
                   (
-                      b,
-                      shaped_lines,
-                      gutter_lines,
-                      sy,
-                      sx,
-                      max_line_w,
-                      max_sy,
-                      max_sx,
-                      vh,
-                      vw,
-                      total_h,
-                  ),
+                b,
+                shaped_lines,
+                gutter_lines,
+                sy,
+                sx,
+                max_line_w,
+                max_sy,
+                max_sx,
+                vh,
+                vw,
+                total_h,
+            ),
                   window,
                   cx| {
                 let line_h = px(line_h_f);
@@ -189,9 +189,7 @@ impl FluentCodeView {
                         }
 
                         // Gutter line number
-                        if show_ln
-                            && let Some(ln) = gutter_lines.get(i)
-                        {
+                        if show_ln && let Some(ln) = gutter_lines.get(i) {
                             let _ = ln.paint(
                                 point(b.origin.x + px(2.0), y + px(1.0)),
                                 line_h,
@@ -389,10 +387,7 @@ impl FluentCodeView {
             .border_l_1()
             .border_color(t.border_subtle)
             .cursor_pointer()
-            .on_mouse_down(
-                MouseButton::Left,
-                cx.listener(Self::handle_vbar_mouse_down),
-            )
+            .on_mouse_down(MouseButton::Left, cx.listener(Self::handle_vbar_mouse_down))
             .child(
                 canvas(
                     move |bounds, _, _| {
@@ -452,10 +447,7 @@ impl FluentCodeView {
                     .flex_1()
                     .h_full()
                     .cursor_pointer()
-                    .on_mouse_down(
-                        MouseButton::Left,
-                        cx.listener(Self::handle_hbar_mouse_down),
-                    )
+                    .on_mouse_down(MouseButton::Left, cx.listener(Self::handle_hbar_mouse_down))
                     .child(
                         canvas(
                             move |bounds, _, _| {

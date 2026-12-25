@@ -157,7 +157,8 @@ impl DemoApp {
                     self.cb_check_pos,
                     cx.listener(|this, val: &String, _, cx| {
                         this.cb_popover_selected = Some(val.clone());
-                        this.cb_popover_search.update(cx, |i, cx| i.set_value("", cx));
+                        this.cb_popover_search
+                            .update(cx, |i, cx| i.set_value("", cx));
                         this.close_popovers(cx);
                         cx.notify();
                     }),

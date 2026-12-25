@@ -24,9 +24,7 @@ impl DemoApp {
             DemoPage::Grid => crate::pages::window_layout::render_grid_page(self, t, cx),
             DemoPage::Splitter => crate::pages::window_layout::render_splitter_page(self, t, cx),
 
-            DemoPage::Autocomplete => {
-                crate::pages::combobox::render_autocomplete_page(self, t, cx)
-            }
+            DemoPage::Autocomplete => crate::pages::combobox::render_autocomplete_page(self, t, cx),
             DemoPage::Cascader => crate::pages::combobox::render_cascader_page(self, t, cx),
             DemoPage::Combobox => crate::pages::combobox::render_combobox_page(self, t, cx),
             DemoPage::ComboboxPopover => {
@@ -282,24 +280,20 @@ impl Render for DemoApp {
                 "Running in background while you browse docs..."
             };
             canvas_body = canvas_body.child(
-                deferred(
-                    div()
-                        .absolute()
-                        .bottom(px(16.0))
-                        .right(px(18.0))
-                        .child(state_tool_tip_with_progress(
-                            t,
-                            "demo-stt-float",
-                            st_title,
-                            st_body,
-                            self.state_tip_progress,
-                            self.state_tip_done,
-                            Some(Box::new(cx.listener(|this, _, _, cx| {
-                                this.state_tip_floating = false;
-                                cx.notify();
-                            }))),
-                        )),
-                )
+                deferred(div().absolute().bottom(px(16.0)).right(px(18.0)).child(
+                    state_tool_tip_with_progress(
+                        t,
+                        "demo-stt-float",
+                        st_title,
+                        st_body,
+                        self.state_tip_progress,
+                        self.state_tip_done,
+                        Some(Box::new(cx.listener(|this, _, _, cx| {
+                            this.state_tip_floating = false;
+                            cx.notify();
+                        }))),
+                    ),
+                ))
                 .with_priority(88),
             );
         }

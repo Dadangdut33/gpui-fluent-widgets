@@ -19,9 +19,7 @@ mod select;
 mod tags;
 mod tree_select;
 
-pub use autocomplete::{
-    AutocompleteConfig, fluent_autocomplete, fluent_autocomplete_dropdown,
-};
+pub use autocomplete::{AutocompleteConfig, fluent_autocomplete, fluent_autocomplete_dropdown};
 pub use cascader::{
     CascaderConfig, CascaderNode, CascaderState, fluent_cascader_dropdown, fluent_cascader_trigger,
 };

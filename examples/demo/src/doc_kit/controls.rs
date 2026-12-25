@@ -18,13 +18,11 @@ pub(crate) fn doc_page_header(
         .flex()
         .flex_col()
         .gap(px(6.0))
-        .child(
-            div()
-                .flex()
-                .items_center()
-                .gap(px(8.0))
-                .child(badge(rgba_with_alpha(t.accent, 0.16), t.accent, category)),
-        )
+        .child(div().flex().items_center().gap(px(8.0)).child(badge(
+            rgba_with_alpha(t.accent, 0.16),
+            t.accent,
+            category,
+        )))
         .child(
             div()
                 .text_xl()
@@ -279,15 +277,14 @@ pub(crate) fn param_slider(
         .flex()
         .items_center()
         .gap(px(8.0))
-        .child(div().w(px(116.0)).child(fluent_slider(
-            id,
-            t,
-            norm,
-            move |frac, win, cx| {
-                let mapped = min + frac * span;
-                on_change(&mapped, win, cx);
-            },
-        )))
+        .child(
+            div()
+                .w(px(116.0))
+                .child(fluent_slider(id, t, norm, move |frac, win, cx| {
+                    let mapped = min + frac * span;
+                    on_change(&mapped, win, cx);
+                })),
+        )
         .child(
             div()
                 .min_w(px(36.0))

@@ -582,7 +582,10 @@ pub(super) fn tokenize_c_family_line(
         if b.is_ascii_alphabetic()
             || b == b'_'
             || (b == b'$'
-                && matches!(flavor, CFamilyFlavor::JavaScript | CFamilyFlavor::TypeScript))
+                && matches!(
+                    flavor,
+                    CFamilyFlavor::JavaScript | CFamilyFlavor::TypeScript
+                ))
         {
             let start = i;
             i += 1;

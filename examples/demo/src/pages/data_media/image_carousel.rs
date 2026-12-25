@@ -34,7 +34,11 @@ image_comparison_slider(t, "cmp", &before, &after, {:.2}, 180.0, on_split);"#,
         .child(variant_section(
             t,
             "Image Carousel",
-            format!("Slide {} of {}", app.carousel_idx + 1, app.gallery_items.len()),
+            format!(
+                "Slide {} of {}",
+                app.carousel_idx + 1,
+                app.gallery_items.len()
+            ),
             image_carousel(
                 t,
                 "demo-car",
@@ -113,11 +117,27 @@ image_comparison_slider(t, "cmp", &before, &after, {:.2}, 180.0, on_split);"#,
                 qt_equiv: "ImageCarousel / ImageCompare",
                 summary: "Smooth slide switching and draggable split comparison curtain.",
                 props: &[
-                    PropDoc::new("active_index", "usize", "0", "Currently displayed image index."),
-                    PropDoc::new("split", "f32", "0.5", "Before/after divider ratio (`0.0..=1.0`)."),
+                    PropDoc::new(
+                        "active_index",
+                        "usize",
+                        "0",
+                        "Currently displayed image index.",
+                    ),
+                    PropDoc::new(
+                        "split",
+                        "f32",
+                        "0.5",
+                        "Before/after divider ratio (`0.0..=1.0`).",
+                    ),
                 ],
-                style_tokens: &[StyleTokenDoc::color("t.accent", t.accent, "Active slide dot & compare divider")],
-                style_notes: &["Drag the compare slider directly over the image to inspect differences."],
+                style_tokens: &[StyleTokenDoc::color(
+                    "t.accent",
+                    t.accent,
+                    "Active slide dot & compare divider",
+                )],
+                style_notes: &[
+                    "Drag the compare slider directly over the image to inspect differences.",
+                ],
                 code,
                 typical_code,
             },

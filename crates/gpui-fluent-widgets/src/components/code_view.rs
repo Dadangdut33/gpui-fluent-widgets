@@ -2,9 +2,7 @@ mod input;
 mod render;
 mod syntax;
 
-pub use syntax::{
-    CodeLanguage, CustomLanguageSpec, CustomTokenizer, SyntaxSpan, SyntaxTokenKind,
-};
+pub use syntax::{CodeLanguage, CustomLanguageSpec, CustomTokenizer, SyntaxSpan, SyntaxTokenKind};
 
 use crate::common::theme::FluentTheme;
 use gpui::*;

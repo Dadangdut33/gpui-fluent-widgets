@@ -164,10 +164,7 @@ pub(super) fn tokenize_python_line(line: &str, state: &mut u64) -> Vec<SyntaxSpa
                 while i < len {
                     if bytes[i] == b'\\' && i + 1 < len {
                         i += 2;
-                    } else if i + 2 < len
-                        && bytes[i] == b
-                        && bytes[i + 1] == b
-                        && bytes[i + 2] == b
+                    } else if i + 2 < len && bytes[i] == b && bytes[i + 1] == b && bytes[i + 2] == b
                     {
                         i += 3;
                         *state = 0;

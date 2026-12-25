@@ -50,11 +50,7 @@ fn toolbar_button(
 
 impl FluentDataTable {
     /// Top toolbar with search, filters, grouping, column manager, density, virtual scroll, and exports.
-    pub(super) fn render_toolbar(
-        &self,
-        active_filter_count: usize,
-        cx: &mut Context<Self>,
-    ) -> Div {
+    pub(super) fn render_toolbar(&self, active_filter_count: usize, cx: &mut Context<Self>) -> Div {
         let t = self.theme;
         let group_label = self
             .group_by_col
@@ -92,7 +88,12 @@ impl FluentDataTable {
                             .items_center()
                             .gap(px(6.0))
                             .child(fluent_icon("search", 12.0, t.text_muted))
-                            .child(div().flex_1().min_w(px(0.0)).child(self.search_input.clone())),
+                            .child(
+                                div()
+                                    .flex_1()
+                                    .min_w(px(0.0))
+                                    .child(self.search_input.clone()),
+                            ),
                     )
                     .child(
                         toolbar_button(
@@ -113,10 +114,11 @@ impl FluentDataTable {
                     )
                     .when(active_filter_count > 0, |d| {
                         d.child(
-                            toolbar_button(t, "dt-btn-clear-f", "close", "Clear", false)
-                                .on_click(cx.listener(|this, _, _, cx| {
+                            toolbar_button(t, "dt-btn-clear-f", "close", "Clear", false).on_click(
+                                cx.listener(|this, _, _, cx| {
                                     this.clear_filters(cx);
-                                })),
+                                }),
+                            ),
                         )
                     })
                     .child(
@@ -174,21 +176,15 @@ impl FluentDataTable {
                         })),
                     )
                     .child(
-                        toolbar_button(
-                            t,
-                            "dt-btn-density",
-                            "sliders",
-                            self.density.label(),
-                            false,
-                        )
-                        .on_click(cx.listener(|this, _, _, cx| {
-                            this.density = match this.density {
-                                TableDensity::Compact => TableDensity::Standard,
-                                TableDensity::Standard => TableDensity::Comfortable,
-                                TableDensity::Comfortable => TableDensity::Compact,
-                            };
-                            cx.notify();
-                        })),
+                        toolbar_button(t, "dt-btn-density", "sliders", self.density.label(), false)
+                            .on_click(cx.listener(|this, _, _, cx| {
+                                this.density = match this.density {
+                                    TableDensity::Compact => TableDensity::Standard,
+                                    TableDensity::Standard => TableDensity::Comfortable,
+                                    TableDensity::Comfortable => TableDensity::Compact,
+                                };
+                                cx.notify();
+                            })),
                     )
                     .child(
                         toolbar_button(
@@ -245,7 +241,10 @@ impl FluentDataTable {
             .w_full()
             .px(px(12.0))
             .py(px(7.0))
-            .bg(rgba_with_alpha(t.accent, if t.is_dark { 0.16 } else { 0.10 }))
+            .bg(rgba_with_alpha(
+                t.accent,
+                if t.is_dark { 0.16 } else { 0.10 },
+            ))
             .border_b_1()
             .border_color(rgba_with_alpha(t.accent, 0.35))
             .flex()

@@ -182,7 +182,8 @@ pub fn fluent_cascader_dropdown(
             let is_active = active_val == Some(node.value.as_str());
             let is_sel = selected_val == Some(node.value.as_str());
             let is_leaf = node.children.is_empty();
-            let mut next_path: Vec<String> = state.active_path.iter().take(depth).cloned().collect();
+            let mut next_path: Vec<String> =
+                state.active_path.iter().take(depth).cloned().collect();
             next_path.push(node.value.clone());
             let commit = is_leaf || cfg.change_on_select;
             let cb_c = Rc::clone(&cb);

@@ -187,17 +187,20 @@ pub fn navigation_submenu_popup(
                 .gap(px(8.0))
                 .cursor_pointer()
                 .when(active, |d| {
-                    d.bg(rgba_with_alpha(t.accent, if t.is_dark { 0.16 } else { 0.11 }))
-                        .child(
-                            div()
-                                .absolute()
-                                .left(px(2.0))
-                                .top(px(7.0))
-                                .bottom(px(7.0))
-                                .w(px(3.0))
-                                .rounded(px(2.0))
-                                .bg(t.accent),
-                        )
+                    d.bg(rgba_with_alpha(
+                        t.accent,
+                        if t.is_dark { 0.16 } else { 0.11 },
+                    ))
+                    .child(
+                        div()
+                            .absolute()
+                            .left(px(2.0))
+                            .top(px(7.0))
+                            .bottom(px(7.0))
+                            .w(px(3.0))
+                            .rounded(px(2.0))
+                            .bg(t.accent),
+                    )
                 })
                 .when(!active, |d| d.hover(move |s| s.bg(t.bg_control_hover)))
                 .child(
@@ -491,13 +494,11 @@ pub fn navigation_panel_with_options(
                 }),
         );
 
-    div().h_full().flex_shrink_0().child(
-        rail_inner.with_spring(
-            SharedString::from(format!("{id_prefix}-rail-w")),
-            t.motion.spring(width),
-            |d, w| d.w(px(w.max(44.0))),
-        ),
-    )
+    div().h_full().flex_shrink_0().child(rail_inner.with_spring(
+        SharedString::from(format!("{id_prefix}-rail-w")),
+        t.motion.spring(width),
+        |d, w| d.w(px(w.max(44.0))),
+    ))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -659,9 +660,7 @@ fn push_nav_item(
             &tip_cfg,
             row,
         );
-        if has_children
-            && let Some(reg) = anchors
-        {
+        if has_children && let Some(reg) = anchors {
             popover_anchor(reg, format!("{prefix}-grp-{}", item.route_key), with_tip)
                 .into_any_element()
         } else {

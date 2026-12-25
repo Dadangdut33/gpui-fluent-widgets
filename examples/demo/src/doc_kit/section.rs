@@ -281,16 +281,13 @@ pub(crate) fn doc_section(
                 .justify_between()
                 .gap(px(10.0))
                 .child(tab_strip)
-                .child(
-                    div()
-                        .text_size(px(10.5))
-                        .text_color(t.text_muted)
-                        .child(match active_tab {
-                            DocTab::Code => "Select text or click Copy on either block",
-                            DocTab::Parameters => "Public API reference",
-                            DocTab::Styling => "Active FluentTheme tokens",
-                        }),
-                ),
+                .child(div().text_size(px(10.5)).text_color(t.text_muted).child(
+                    match active_tab {
+                        DocTab::Code => "Select text or click Copy on either block",
+                        DocTab::Parameters => "Public API reference",
+                        DocTab::Styling => "Active FluentTheme tokens",
+                    },
+                )),
         )
         // Active doc tab panel
         .child(div().p(px(14.0)).child(tab_body))
@@ -431,7 +428,11 @@ fn render_styling_guide(t: FluentTheme, tokens: &[StyleTokenDoc], notes: &[&str]
                 .gap(px(7.0))
                 .text_xs()
                 .text_color(t.text_secondary)
-                .child(div().pt(px(2.0)).child(fluent_icon("check", 11.0, t.accent)))
+                .child(
+                    div()
+                        .pt(px(2.0))
+                        .child(fluent_icon("check", 11.0, t.accent)),
+                )
                 .child(div().flex_1().child((*note).to_string())),
         );
     }

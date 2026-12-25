@@ -10,11 +10,7 @@ use gpui_fluent_widgets::prelude::*;
 // ---------------------------------------------------------------------------
 // 7. Select
 // ---------------------------------------------------------------------------
-pub(crate) fn render_select_page(
-    app: &DemoApp,
-    t: FluentTheme,
-    cx: &mut Context<DemoApp>,
-) -> Div {
+pub(crate) fn render_select_page(app: &DemoApp, t: FluentTheme, cx: &mut Context<DemoApp>) -> Div {
     let open = app.is_popover_open(ActivePopover::Select);
     let opts = demo_combobox_options();
     let sel_lbl = app

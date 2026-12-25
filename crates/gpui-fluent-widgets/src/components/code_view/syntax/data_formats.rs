@@ -219,8 +219,7 @@ pub(super) fn tokenize_toml_line(line: &str, state: &mut u64) -> Vec<SyntaxSpan>
         if b.is_ascii_alphanumeric() || b == b'_' || b == b'-' {
             let start = i;
             while i < len
-                && (bytes[i].is_ascii_alphanumeric()
-                    || matches!(bytes[i], b'_' | b'-' | b'.'))
+                && (bytes[i].is_ascii_alphanumeric() || matches!(bytes[i], b'_' | b'-' | b'.'))
             {
                 i += 1;
             }
@@ -296,8 +295,7 @@ pub(super) fn tokenize_yaml_line(line: &str) -> Vec<SyntaxSpan> {
             && let Some(colon_rel) = line[i..].find(':')
         {
             let colon_abs = i + colon_rel;
-            let after_colon_ok =
-                colon_abs + 1 == len || bytes[colon_abs + 1].is_ascii_whitespace();
+            let after_colon_ok = colon_abs + 1 == len || bytes[colon_abs + 1].is_ascii_whitespace();
             let key_slice = &line[i..colon_abs];
             if after_colon_ok && !key_slice.contains('#') && !key_slice.contains('"') {
                 push_span(&mut spans, i, colon_abs, SyntaxTokenKind::Property);

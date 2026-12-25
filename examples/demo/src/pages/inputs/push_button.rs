@@ -174,7 +174,12 @@ group_layout()
             param_segment(
                 t,
                 "pb-var",
-                &[("std", "Standard"), ("pri", "Primary"), ("dng", "Danger"), ("txt", "Text")],
+                &[
+                    ("std", "Standard"),
+                    ("pri", "Primary"),
+                    ("dng", "Danger"),
+                    ("txt", "Text"),
+                ],
                 match app.btn_variant {
                     ButtonVariant::Primary => "pri",
                     ButtonVariant::Danger => "dng",

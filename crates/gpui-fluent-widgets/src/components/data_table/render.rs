@@ -54,7 +54,9 @@ impl Render for FluentDataTable {
         let page_count = if self.virtualized {
             1
         } else {
-            total_items_for_paging.div_ceil(self.page_size.max(1)).max(1)
+            total_items_for_paging
+                .div_ceil(self.page_size.max(1))
+                .max(1)
         };
         let cur_page = self.page.min(page_count.saturating_sub(1));
         let use_vlist =

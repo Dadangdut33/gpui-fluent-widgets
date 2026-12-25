@@ -105,16 +105,15 @@ impl PopupWindowManager {
                 st.last_parent_bounds = Some(current_bounds);
                 Action::None
             } else if let Some(prev) = st.last_parent_bounds {
-                let moved_or_resized =
-                    (f32::from(prev.origin.x) - f32::from(current_bounds.origin.x)).abs() > 1.0
-                        || (f32::from(prev.origin.y) - f32::from(current_bounds.origin.y)).abs()
-                            > 1.0
-                        || (f32::from(prev.size.width) - f32::from(current_bounds.size.width))
-                            .abs()
-                            > 1.0
-                        || (f32::from(prev.size.height) - f32::from(current_bounds.size.height))
-                            .abs()
-                            > 1.0;
+                let moved_or_resized = (f32::from(prev.origin.x)
+                    - f32::from(current_bounds.origin.x))
+                .abs()
+                    > 1.0
+                    || (f32::from(prev.origin.y) - f32::from(current_bounds.origin.y)).abs() > 1.0
+                    || (f32::from(prev.size.width) - f32::from(current_bounds.size.width)).abs()
+                        > 1.0
+                    || (f32::from(prev.size.height) - f32::from(current_bounds.size.height)).abs()
+                        > 1.0;
                 if !moved_or_resized {
                     Action::None
                 } else {

@@ -448,19 +448,14 @@ pub fn radio_button(
                 .items_center()
                 .justify_center()
                 .when(selected, |d| {
-                    d.child(
-                        div()
-                            .rounded(px(999.0))
-                            .bg(t.accent_text)
-                            .with_animation(
-                                dot_id,
-                                t.motion.animation(130.0, FluentAnimationType::FastInvoke),
-                                |el, p| {
-                                    let sz = 2.0 + 4.0 * p;
-                                    el.w(px(sz)).h(px(sz)).opacity(p)
-                                },
-                            ),
-                    )
+                    d.child(div().rounded(px(999.0)).bg(t.accent_text).with_animation(
+                        dot_id,
+                        t.motion.animation(130.0, FluentAnimationType::FastInvoke),
+                        |el, p| {
+                            let sz = 2.0 + 4.0 * p;
+                            el.w(px(sz)).h(px(sz)).opacity(p)
+                        },
+                    ))
                 }),
         )
         .child(

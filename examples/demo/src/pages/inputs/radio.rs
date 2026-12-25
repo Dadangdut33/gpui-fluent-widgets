@@ -58,11 +58,27 @@ for (idx, label) in ["Balanced", "Performance", "Eco"].iter().enumerate() {
                 qt_equiv: "RadioButton",
                 summary: "Crisp circular Fluent radio button for single-choice settings groups.",
                 props: &[
-                    PropDoc::new("checked", "bool", "false", "Whether this option is currently active."),
-                    PropDoc::new("label", "SharedString", "—", "Text shown alongside the radio indicator."),
+                    PropDoc::new(
+                        "checked",
+                        "bool",
+                        "false",
+                        "Whether this option is currently active.",
+                    ),
+                    PropDoc::new(
+                        "label",
+                        "SharedString",
+                        "—",
+                        "Text shown alongside the radio indicator.",
+                    ),
                 ],
-                style_tokens: &[StyleTokenDoc::color("t.accent", t.accent, "Selected outer ring")],
-                style_notes: &["Compose multiple `radio_button` calls inside a `Stack` or `Group`."],
+                style_tokens: &[StyleTokenDoc::color(
+                    "t.accent",
+                    t.accent,
+                    "Selected outer ring",
+                )],
+                style_notes: &[
+                    "Compose multiple `radio_button` calls inside a `Stack` or `Group`.",
+                ],
                 code,
                 typical_code,
             },

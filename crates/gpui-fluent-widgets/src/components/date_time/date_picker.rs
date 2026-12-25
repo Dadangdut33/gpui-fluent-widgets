@@ -186,9 +186,21 @@ pub fn date_picker_row(
         .items_center()
         .gap(px(6.0))
         .child(cell("y", "Year", format!("{:04}", date.year()), 1, 0, 0))
-        .child(div().pt(px(14.0)).text_xs().text_color(t.text_muted).child("-"))
+        .child(
+            div()
+                .pt(px(14.0))
+                .text_xs()
+                .text_color(t.text_muted)
+                .child("-"),
+        )
         .child(cell("m", "Month", format!("{:02}", date.month()), 0, 1, 0))
-        .child(div().pt(px(14.0)).text_xs().text_color(t.text_muted).child("-"))
+        .child(
+            div()
+                .pt(px(14.0))
+                .text_xs()
+                .text_color(t.text_muted)
+                .child("-"),
+        )
         .child(cell("d", "Day", format!("{:02}", date.day()), 0, 0, 1))
 }
 

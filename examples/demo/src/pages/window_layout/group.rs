@@ -55,7 +55,12 @@ group_layout()
             param_segment(
                 t,
                 "grp-just",
-                &[("start", "Start"), ("ctr", "Center"), ("btw", "Between"), ("end", "End")],
+                &[
+                    ("start", "Start"),
+                    ("ctr", "Center"),
+                    ("btw", "Between"),
+                    ("end", "End"),
+                ],
                 match app.group_justify {
                     LayoutJustify::Center => "ctr",
                     LayoutJustify::SpaceBetween => "btw",
@@ -80,7 +85,13 @@ group_layout()
             param_segment(
                 t,
                 "grp-gap",
-                &[("xs", "XS"), ("sm", "SM"), ("md", "MD"), ("lg", "LG"), ("xl", "XL")],
+                &[
+                    ("xs", "XS"),
+                    ("sm", "SM"),
+                    ("md", "MD"),
+                    ("lg", "LG"),
+                    ("xl", "XL"),
+                ],
                 match app.group_gap {
                     SpacingSize::Xs => "xs",
                     SpacingSize::Sm => "sm",

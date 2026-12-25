@@ -6,11 +6,7 @@ use crate::{ActivePopover, DemoApp};
 use gpui::*;
 use gpui_fluent_widgets::prelude::*;
 
-pub(crate) fn render_popover_page(
-    app: &DemoApp,
-    t: FluentTheme,
-    cx: &mut Context<DemoApp>,
-) -> Div {
+pub(crate) fn render_popover_page(app: &DemoApp, t: FluentTheme, cx: &mut Context<DemoApp>) -> Div {
     let open = app.is_popover_open(ActivePopover::FluentPopover);
     let code = format!(
         r#"let cfg = PopoverConfig {{
@@ -96,7 +92,12 @@ self.popups.open("filters", window, cx.entity().clone(), opts, None, render_body
             param_segment(
                 t,
                 "pop-pl",
-                &[("bs", "Bottom"), ("ts", "Top"), ("rs", "Right"), ("ls", "Left")],
+                &[
+                    ("bs", "Bottom"),
+                    ("ts", "Top"),
+                    ("rs", "Right"),
+                    ("ls", "Left"),
+                ],
                 match app.popover_cfg.placement {
                     PopoverPlacement::Top | PopoverPlacement::TopStart => "ts",
                     PopoverPlacement::Right | PopoverPlacement::RightStart => "rs",

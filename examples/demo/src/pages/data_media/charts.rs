@@ -65,7 +65,12 @@ bar_chart(t, "Quarterly Revenue", &points, 160.0)"#;
             SimpleGrid::new()
                 .cols(2)
                 .spacing(12.0)
-                .child(bar_chart(t, "Weekly Throughput", &bar_pts, app.chart_height))
+                .child(bar_chart(
+                    t,
+                    "Weekly Throughput",
+                    &bar_pts,
+                    app.chart_height,
+                ))
                 .child(line_chart(t, "Trend Curve", line_vals, app.chart_height))
                 .build(1024.0),
         ))

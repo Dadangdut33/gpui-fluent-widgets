@@ -330,12 +330,8 @@ pub fn info_bar_overlay(
                 InfoBarPosition::TopLeft | InfoBarPosition::BottomLeft => {
                     fluent_slide_in_x(t.motion, anim_id, -18.0, 180.0, toast)
                 }
-                InfoBarPosition::Top => {
-                    fluent_slide_in_y(t.motion, anim_id, -14.0, 180.0, toast)
-                }
-                InfoBarPosition::Bottom => {
-                    fluent_slide_in_y(t.motion, anim_id, 14.0, 180.0, toast)
-                }
+                InfoBarPosition::Top => fluent_slide_in_y(t.motion, anim_id, -14.0, 180.0, toast),
+                InfoBarPosition::Bottom => fluent_slide_in_y(t.motion, anim_id, 14.0, 180.0, toast),
                 InfoBarPosition::TopRight | InfoBarPosition::BottomRight => {
                     fluent_slide_in_x(t.motion, anim_id, 18.0, 180.0, toast)
                 }

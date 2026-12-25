@@ -131,15 +131,9 @@ impl FluentDataTable {
                 .flex_col();
             for (local_ord, pos) in (start..end).enumerate() {
                 let row_idx = filtered[pos];
-                list = list.child(self.render_data_row(
-                    t,
-                    vis_cols,
-                    &filtered,
-                    pos,
-                    row_idx,
-                    local_ord,
-                    cx,
-                ));
+                list = list.child(
+                    self.render_data_row(t, vis_cols, &filtered, pos, row_idx, local_ord, cx),
+                );
             }
             list.into_any_element()
         } else {
@@ -193,7 +187,10 @@ impl FluentDataTable {
                                 .w_full()
                                 .h(px(32.0))
                                 .px(px(12.0))
-                                .bg(rgba_with_alpha(t.accent, if t.is_dark { 0.12 } else { 0.08 }))
+                                .bg(rgba_with_alpha(
+                                    t.accent,
+                                    if t.is_dark { 0.12 } else { 0.08 },
+                                ))
                                 .border_b_1()
                                 .border_color(t.border_subtle)
                                 .flex()
@@ -251,10 +248,8 @@ impl FluentDataTable {
                         );
                     }
                     DisplayEntry::Row { row_idx } => {
-                        let visible_pos = filtered
-                            .iter()
-                            .position(|&ri| ri == *row_idx)
-                            .unwrap_or(0);
+                        let visible_pos =
+                            filtered.iter().position(|&ri| ri == *row_idx).unwrap_or(0);
                         list = list.child(self.render_data_row(
                             t,
                             vis_cols,

@@ -532,7 +532,11 @@ mod tests {
             assert!(line.is_char_boundary(sp.end));
             cursor = sp.end;
         }
-        assert_eq!(cursor, line.len(), "spans did not reach end of line: {line:?}");
+        assert_eq!(
+            cursor,
+            line.len(),
+            "spans did not reach end of line: {line:?}"
+        );
     }
 
     #[test]
@@ -551,7 +555,10 @@ mod tests {
             CodeLanguage::PlainText
         );
 
-        assert_eq!(CodeLanguage::from_filename("Cargo.toml"), CodeLanguage::Toml);
+        assert_eq!(
+            CodeLanguage::from_filename("Cargo.toml"),
+            CodeLanguage::Toml
+        );
         assert_eq!(
             CodeLanguage::from_filename("src/components/App.tsx"),
             CodeLanguage::TypeScript

@@ -86,11 +86,10 @@ impl RenderOnce for FluentPivotBar {
         let t = self.theme;
         let prefix = self.id_prefix;
         let state_key = ElementId::Name(SharedString::from(format!("fluent-pivot-state-{prefix}")));
-        let layout_state: Entity<Rc<RefCell<PivotLayoutCache>>> = window.use_keyed_state(
-            state_key,
-            cx,
-            |_, _| Rc::new(RefCell::new(PivotLayoutCache::default())),
-        );
+        let layout_state: Entity<Rc<RefCell<PivotLayoutCache>>> =
+            window.use_keyed_state(state_key, cx, |_, _| {
+                Rc::new(RefCell::new(PivotLayoutCache::default()))
+            });
         let cache = Rc::clone(layout_state.read(cx));
 
         let measured_span = cache.borrow().tab_spans.get(&self.active_id).copied();
@@ -228,17 +227,11 @@ impl RenderOnce for FluentPivotBar {
                 .absolute()
                 .bottom_0()
                 .h(px(2.5))
-                .child(
-                    div()
-                        .h_full()
-                        .rounded(px(2.0))
-                        .bg(t.accent)
-                        .with_spring(
-                            SharedString::from(format!("{prefix}-pivot-ind-w")),
-                            t.motion.spring(ind_w),
-                            |el, w| el.w(px(w.max(6.0))),
-                        ),
-                )
+                .child(div().h_full().rounded(px(2.0)).bg(t.accent).with_spring(
+                    SharedString::from(format!("{prefix}-pivot-ind-w")),
+                    t.motion.spring(ind_w),
+                    |el, w| el.w(px(w.max(6.0))),
+                ))
                 .with_spring(
                     SharedString::from(format!("{prefix}-pivot-ind-x")),
                     t.motion.spring(ind_x),

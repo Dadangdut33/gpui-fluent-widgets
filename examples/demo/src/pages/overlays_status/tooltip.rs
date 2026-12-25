@@ -6,11 +6,7 @@ use crate::doc_kit::{
 use gpui::*;
 use gpui_fluent_widgets::prelude::*;
 
-pub(crate) fn render_tooltip_page(
-    app: &DemoApp,
-    t: FluentTheme,
-    cx: &mut Context<DemoApp>,
-) -> Div {
+pub(crate) fn render_tooltip_page(app: &DemoApp, t: FluentTheme, cx: &mut Context<DemoApp>) -> Div {
     let cfg = TooltipConfig {
         label: if app.tip_multiline {
             "Multi-line Fluent tooltip that wraps gracefully across lines to explain complex controls.".into()
@@ -24,7 +20,11 @@ pub(crate) fn render_tooltip_page(
         multiline: app.tip_multiline,
         max_width_px: 230.0,
         disabled: app.tip_disabled,
-        opened: if app.tip_always_open { Some(true) } else { None },
+        opened: if app.tip_always_open {
+            Some(true)
+        } else {
+            None
+        },
         follow_cursor: app.tip_follow_cursor,
     };
 
@@ -174,7 +174,12 @@ fluent_tooltip_host(
             param_segment(
                 t,
                 "tp-var",
-                &[("def", "Default"), ("acc", "Accent"), ("drk", "Dark"), ("ok", "Success")],
+                &[
+                    ("def", "Default"),
+                    ("acc", "Accent"),
+                    ("drk", "Dark"),
+                    ("ok", "Success"),
+                ],
                 match app.tip_variant {
                     TooltipVariant::Accent => "acc",
                     TooltipVariant::Dark => "drk",

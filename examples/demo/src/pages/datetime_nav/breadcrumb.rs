@@ -10,7 +10,13 @@ pub(crate) fn render_breadcrumb_page(
     t: FluentTheme,
     cx: &mut Context<DemoApp>,
 ) -> Div {
-    let crumbs = ["Workspace", "crates", "gpui-fluent-widgets", "src", "components"];
+    let crumbs = [
+        "Workspace",
+        "crates",
+        "gpui-fluent-widgets",
+        "src",
+        "components",
+    ];
     let code = format!(
         r#"breadcrumb_bar_elided(
     t, "crumbs", &items, {},
@@ -37,7 +43,13 @@ breadcrumb_bar_elided(
             &crumbs,
             app.crumb_max_visible,
             cx.listener(|this, idx: &usize, _, cx| {
-                let labels = ["Workspace", "crates", "gpui-fluent-widgets", "src", "components"];
+                let labels = [
+                    "Workspace",
+                    "crates",
+                    "gpui-fluent-widgets",
+                    "src",
+                    "components",
+                ];
                 if let Some(lbl) = labels.get(*idx) {
                     this.crumb_active = (*lbl).to_string();
                     cx.notify();
@@ -96,10 +108,21 @@ breadcrumb_bar_elided(
                 summary: "Displays clickable ancestor segments separated by Fluent chevrons.",
                 props: &[
                     PropDoc::new("items", "&[&str]", "—", "Ordered path segment labels."),
-                    PropDoc::new("max_visible", "usize", "4", "Collapses middle entries into `...` when exceeded."),
+                    PropDoc::new(
+                        "max_visible",
+                        "usize",
+                        "4",
+                        "Collapses middle entries into `...` when exceeded.",
+                    ),
                 ],
-                style_tokens: &[StyleTokenDoc::color("t.text_primary", t.text_primary, "Active trailing segment")],
-                style_notes: &["Lower `max_visible` to `2` or `3` to see automatic middle collapsing."],
+                style_tokens: &[StyleTokenDoc::color(
+                    "t.text_primary",
+                    t.text_primary,
+                    "Active trailing segment",
+                )],
+                style_notes: &[
+                    "Lower `max_visible` to `2` or `3` to see automatic middle collapsing.",
+                ],
                 code,
                 typical_code,
             },

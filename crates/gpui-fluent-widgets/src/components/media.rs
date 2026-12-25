@@ -224,19 +224,14 @@ pub fn standard_media_play_bar(
                                 ))
                                 .on_click(move |_, w, cx| cb_m("mute", w, cx)),
                         )
-                        .child(
-                            div()
-                                .flex_1()
-                                .min_w(px(0.0))
-                                .flex()
-                                .items_center()
-                                .child(fluent_slider(
-                                    SharedString::from(format!("{id_prefix}-vol")),
-                                    t,
-                                    if muted { 0.0 } else { volume },
-                                    on_volume,
-                                )),
-                        ),
+                        .child(div().flex_1().min_w(px(0.0)).flex().items_center().child(
+                            fluent_slider(
+                                SharedString::from(format!("{id_prefix}-vol")),
+                                t,
+                                if muted { 0.0 } else { volume },
+                                on_volume,
+                            ),
+                        )),
                 ),
         )
 }

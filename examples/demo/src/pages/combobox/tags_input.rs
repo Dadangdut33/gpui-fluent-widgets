@@ -17,8 +17,10 @@ pub(crate) fn render_tags_input_page(
     let open = app.is_popover_open(ActivePopover::TagsInput);
     let mut active_cfg = app.tags_cfg.clone();
     active_cfg.label = Some("Tags & Labels".into());
-    active_cfg.description =
-        Some("Click or type to open suggestions, or press Enter / comma (`,`) to add a custom pill".into());
+    active_cfg.description = Some(
+        "Click or type to open suggestions, or press Enter / comma (`,`) to add a custom pill"
+            .into(),
+    );
     active_cfg.error = app
         .tags_show_error
         .then(|| SharedString::from("Please include at least 2 tags"));

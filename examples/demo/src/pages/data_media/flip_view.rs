@@ -78,11 +78,27 @@ pub(crate) fn render_flip_view_page(
                 qt_equiv: "HorizontalFlipView / VerticalFlipView",
                 summary: "Steps smoothly through arbitrary element slides.",
                 props: &[
-                    PropDoc::new("active_index", "usize", "0", "Currently visible slide index."),
-                    PropDoc::new("count", "usize", "—", "Total slide count for pagination dots."),
+                    PropDoc::new(
+                        "active_index",
+                        "usize",
+                        "0",
+                        "Currently visible slide index.",
+                    ),
+                    PropDoc::new(
+                        "count",
+                        "usize",
+                        "—",
+                        "Total slide count for pagination dots.",
+                    ),
                 ],
-                style_tokens: &[StyleTokenDoc::color("t.accent", t.accent, "Active page dot")],
-                style_notes: &["Use `flip_view` for feature banners, onboarding steps, or card decks."],
+                style_tokens: &[StyleTokenDoc::color(
+                    "t.accent",
+                    t.accent,
+                    "Active page dot",
+                )],
+                style_notes: &[
+                    "Use `flip_view` for feature banners, onboarding steps, or card decks.",
+                ],
                 code,
                 typical_code,
             },
