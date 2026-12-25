@@ -137,15 +137,6 @@ See the full **[Quick Start Guide](docs/GETTING_STARTED.md)** for drag wiring, p
 
 ---
 
-## Highlights
-
-- **Native Window & OS Backdrop Integration:** Client-drawn frameless Fluent windows (`fluent_frameless_window`) with Windows 11 **Mica**, **Mica Alt**, **Acrylic**, macOS **Vibrancy** (`NSVisualEffectView`), and Linux Wayland/KWin compositor blur via `WindowBackdrop`.
-- **Unified `Copy` Theme Token Engine:** `FluentTheme` carries semantic colors, 16 built-in skins, dynamic HSV accent ramps, `FluentMotion` + monitor-matched `MaxFps::FollowMonitor`, `FluentScrollConfig` (smooth scrolling + browser-style boundary pass-through + per-component overrides), and `FluentToastConfig`.
-- **Auto-Sizing Floating Popups:** `PopupWindowManager` renders menus, comboboxes, date/time pickers, and transparent tailed `TeachingTip` callouts in floating popup windows outside card/scroll clipping, with layout-transparent `popover_anchor` and configurable `PopoverWidth` (`Target`, `Auto`, `Px`, `MatchAnchor`).
-- **Full Desktop Component Suite:** Enterprise `FluentDataTable` (5,000+ rows cached & virtualized, Shift+Wheel X scroll), full Combobox suite (`Autocomplete`, `Cascader`, `Combobox`, `ComboboxPopover`, `MultiSelect`, `Pill`, `Select`, `TagsInput`, `TreeSelect`), Layout & `FluentSplitter`, animated spring-gliding `Pivot`, smooth GPU-vector radial `Charts` & `ProgressRing`, multi-language syntax-highlighted `FluentCodeView` (19 built-in languages + `CustomLanguageSpec` / `CustomTokenizer`), `Gallery` & Lightbox, `MediaPlayer`, `ChatView`, and 2,212 monochrome Lucide SVG icons (`FluentAssets`).
-
----
-
 ## Versioning
 
 `gpui-fluent-widgets` follows [Semantic Versioning 2.0.0](https://semver.org/). Query the crate version at runtime or compile time:
